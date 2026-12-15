@@ -36,7 +36,7 @@ main{flex:1;min-height:0;margin-top:12px}
 .entrance{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:14px;margin-top:14px;min-height:0}
 .ecard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 18px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:transform .12s,border-color .12s}
 .ecard:hover{transform:translateY(-3px)}
-.ecard .icon{font-size:40px;line-height:1}
+.ecard .icon{width:68px;height:68px;object-fit:cover;object-position:top;border-radius:50%;background:#dff4fb;flex:none}
 .ecard .t{font-size:25px;font-weight:800}
 .ecard .d{font-size:15px;color:var(--sub);line-height:1.5}
 .ecard .cnt{margin-top:auto;font-size:15px;font-weight:700;color:var(--accent)}
@@ -123,7 +123,7 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
  .record{padding:8px 16px}
  .entrance{gap:12px;margin-top:12px}
  .ecard{padding:12px 16px}
- .ecard .icon{font-size:32px}
+ .ecard .icon{width:54px;height:54px}
  .ecard .t{font-size:22px}
 }
 @media (orientation:portrait){
@@ -261,10 +261,10 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 
 <script>
 const CATS=[
-{id:"basic",icon:"🌱",cls:"c1",title:"<ruby>基本<rt>きほん</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けよう",plain:"基本を身に付けよう",desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さや<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>から、<ruby>前跳<rt>まえと</rt></ruby>びまで。まずはここから。",note:"まずはここから。あせらず、リズムよく。"},
-{id:"various",icon:"🎈",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる技が増えると、連続わざも楽しくなるよ。"},
-{id:"double",icon:"🚀",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びに<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳びに挑戦",desc:"1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>技<rt>わざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",note:"手首を速く回すのがコツ。無理のない回数から。"},
-{id:"longrope",icon:"🤝",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"先生や大人のいるところで、声をかけ合って。"}
+{id:"basic",img:"https://tt-sensei.github.io/navi-character-/assets/characters/nami/expressions/07-encouraging.png",navi:"ナミ",cls:"c1",title:"<ruby>基本<rt>きほん</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けよう",plain:"基本を身に付けよう",desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さや<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>から、<ruby>前跳<rt>まえと</rt></ruby>びまで。まずはここから。",note:"まずはここから。あせらず、リズムよく。"},
+{id:"various",img:"https://tt-sensei.github.io/navi-character-/assets/characters/sora/expressions/02-happy.png",navi:"ソラ",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる技が増えると、連続わざも楽しくなるよ。"},
+{id:"double",img:"https://tt-sensei.github.io/navi-character-/assets/characters/tsuki/expressions/10-confident.png",navi:"ツキ",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びに<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳びに挑戦",desc:"1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>技<rt>わざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",note:"手首を速く回すのがコツ。無理のない回数から。"},
+{id:"longrope",img:"https://tt-sensei.github.io/navi-character-/assets/characters/riku/expressions/07-encouraging.png",navi:"リク",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"先生や大人のいるところで、声をかけ合って。"}
 ];
 const SKILLS=[
 {id:"rope-length",cat:"basic",name:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ",plain:"縄の長さ",lv:1,desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>んで、グリップがわきの<ruby>下<rt>した</rt></ruby>くらいに<ruby>来<rt>く</rt></ruby>る<ruby>長<rt>なが</rt></ruby>さが<ruby>目安<rt>めやす</rt></ruby>だよ。",point:"<ruby>長<rt>なが</rt></ruby>すぎると<ruby>回<rt>まわ</rt></ruby>しにくく、<ruby>短<rt>みじか</rt></ruby>すぎると<ruby>引<rt>ひ</rt></ruby>っかかりやすい。まず<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う<ruby>長<rt>なが</rt></ruby>さに<ruby>合<rt>あ</rt></ruby>わせよう。",pit:"<ruby>友<rt>とも</rt></ruby>だちの<ruby>縄<rt>なわ</rt></ruby>をそのまま<ruby>使<rt>つか</rt></ruby>うと、<ruby>長<rt>なが</rt></ruby>さが<ruby>合<rt>あ</rt></ruby>わないことがあるよ。",video:null},
@@ -313,14 +313,14 @@ function renderEntrance(){
   const list=SKILLS.filter(s=>s.cat===c.id);
   const done=list.filter(s=>state.done[s.id]).length;
   const b=document.createElement("button");b.type="button";b.className="ecard "+c.cls;
-  b.innerHTML='<div class="icon">'+c.icon+'</div><div class="t">'+c.title+'</div><div class="d">'+c.desc+'</div><div class="cnt">'+list.length+'この<ruby>項目<rt>こうもく</rt></ruby>　できた '+done+' / '+list.length+'</div>';
+  b.innerHTML='<img class="icon" src="'+c.img+'" alt="'+c.navi+'" onerror="this.style.display=\'none\'"><div class="t">'+c.title+'</div><div class="d">'+c.desc+'</div><div class="cnt">'+list.length+'この<ruby>項目<rt>こうもく</rt></ruby>　できた '+done+' / '+list.length+'</div>';
   b.addEventListener("click",()=>openCat(c.id));e.appendChild(b);
  });
  const b1=document.createElement("button");b1.type="button";b1.className="ecard c5";
- b1.innerHTML='<div class="icon">🧩</div><div class="t"><ruby>連続<rt>れんぞく</rt></ruby>わざづくり</div><div class="d"><ruby>技<rt>わざ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて、<ruby>自分<rt>じぶん</rt></ruby>だけの<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div><div class="cnt"><ruby>今<rt>いま</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>：'+state.routine.length+'こ</div>';
+ b1.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/characters/kai/expressions/04-idea.png" alt="カイ" onerror="this.style.display=\'none\'"><div class="t"><ruby>連続<rt>れんぞく</rt></ruby>わざづくり</div><div class="d"><ruby>技<rt>わざ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて、<ruby>自分<rt>じぶん</rt></ruby>だけの<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div><div class="cnt"><ruby>今<rt>いま</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>：'+state.routine.length+'こ</div>';
  b1.addEventListener("click",()=>{renderBuilder();show("builder");});e.appendChild(b1);
  const b2=document.createElement("button");b2.type="button";b2.className="ecard c6";
- b2.innerHTML='<div class="icon">📚</div><div class="t"><ruby>資料室<rt>しりょうしつ</rt></ruby></div><div class="d"><ruby>公式<rt>こうしき</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>・<ruby>動画<rt>どうが</rt></ruby>へのリンクがまとまっているよ。</div><div class="cnt"><ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページ</div>';
+ b2.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/characters/saku/expressions/01-normal-smile.png" alt="サク" onerror="this.style.display=\'none\'"><div class="t"><ruby>資料室<rt>しりょうしつ</rt></ruby></div><div class="d"><ruby>公式<rt>こうしき</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>・<ruby>動画<rt>どうが</rt></ruby>へのリンクがまとまっているよ。</div><div class="cnt"><ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページ</div>';
  b2.addEventListener("click",()=>show("src"));e.appendChild(b2);
 }
 function openCat(id){
