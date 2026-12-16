@@ -551,24 +551,24 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 </div>
 <div class="quick-learning">
   <section class="quick-panel">
-    <div class="quick-title">はじめての人は、ここから</div>
-    <p>縄の長さ・持ち方・ジャンプのリズムを確かめてから、好きな技を選ぼう。</p>
+    <div class="quick-title">はじめての<ruby>人<rt>ひと</rt></ruby>は、ここから</div>
+    <p><ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ・<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>・ジャンプのリズムを<ruby>確<rt>たし</rt></ruby>かめてから、<ruby>好<rt>す</rt></ruby>きな<ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぼう。</p>
     <div class="quick-links">
-      <button type="button" data-skilljump="rope-length">① 縄の長さ</button>
-      <button type="button" data-skilljump="grip">② 持ち方</button>
+      <button type="button" data-skilljump="rope-length">① <ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ</button>
+      <button type="button" data-skilljump="grip">② <ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby></button>
       <button type="button" data-skilljump="rhythm">③ リズム・ステップ</button>
     </div>
   </section>
   <section class="quick-panel">
     <div class="quick-title">うまくいかないときは</div>
-    <p>今の困りごとに近いものを選ぶと、練習のヒントが見つかるよ。</p>
+    <p><ruby>今<rt>いま</rt></ruby>の<ruby>困<rt>こま</rt></ruby>りごとに<ruby>近<rt>ちか</rt></ruby>いものを<ruby>選<rt>えら</rt></ruby>ぶと、<ruby>練習<rt>れんしゅう</rt></ruby>のヒントが<ruby>見<rt>み</rt></ruby>つかるよ。</p>
     <div class="trouble-links">
-      <button type="button" data-skilljump="front">縄が足に引っかかる</button>
-      <button type="button" data-skilljump="rhythm">跳ぶタイミングが合わない</button>
-      <button type="button" data-skilljump="grip">縄を回しにくい</button>
-      <button type="button" data-skilljump="double">二重跳びが難しい</button>
-      <button type="button" data-skilljump="long-enter">大縄に入れない</button>
-      <button type="button" data-skilljump="long-jump">大縄で続けて跳べない</button>
+      <button type="button" data-skilljump="front"><ruby>縄<rt>なわ</rt></ruby>が<ruby>足<rt>あし</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っかかる</button>
+      <button type="button" data-skilljump="rhythm"><ruby>跳<rt>と</rt></ruby>ぶタイミングが<ruby>合<rt>あ</rt></ruby>わない</button>
+      <button type="button" data-skilljump="grip"><ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>しにくい</button>
+      <button type="button" data-skilljump="double"><ruby>二重跳<rt>にじゅうと</rt></ruby>びが<ruby>難<rt>むずか</rt></ruby>しい</button>
+      <button type="button" data-skilljump="long-enter"><ruby>大縄<rt>おおなわ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れない</button>
+      <button type="button" data-skilljump="long-jump"><ruby>大縄<rt>おおなわ</rt></ruby>で<ruby>続<rt>つづ</rt></ruby>けて<ruby>跳<rt>と</rt></ruby>べない</button>
     </div>
   </section>
 </div>
@@ -628,9 +628,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 <script>
 const CATS=[
 {id:"basic",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/nami/expressions/07-encouraging.webp",navi:"ナミ",cls:"c1",title:"<ruby>基本<rt>きほん</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けよう",plain:"基本を身に付けよう",desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さや<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>から、<ruby>前跳<rt>まえと</rt></ruby>びまで。まずはここから。",note:"まずはここから。あせらず、リズムよく。"},
-{id:"various",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/sora/expressions/02-happy.webp",navi:"ソラ",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる技が増えると、連続わざも楽しくなるよ。"},
-{id:"double",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/tsuki/expressions/10-confident.webp",navi:"ツキ",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>び・<ruby>発展技<rt>はってんわざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳び・発展技に挑戦",desc:"二重跳びを基本に、あや二重跳び・交差二重跳びなどの発展技にも挑戦しよう。",note:"まずは二重跳びを安定させよう。難しい技は無理のない範囲で。"},
-{id:"longrope",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/riku/expressions/07-encouraging.webp",navi:"リク",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"先生や大人のいるところで、声をかけ合って。"}
+{id:"various",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/sora/expressions/02-happy.webp",navi:"ソラ",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる<ruby>技<rt>わざ</rt></ruby>が<ruby>増<rt>ふ</rt></ruby>えると、<ruby>連続<rt>れんぞく</rt></ruby>わざも<ruby>楽<rt>たの</rt></ruby>しくなるよ。"},
+{id:"double",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/tsuki/expressions/10-confident.webp",navi:"ツキ",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>び・<ruby>発展技<rt>はってんわざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳び・発展技に挑戦",desc:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>基本<rt>きほん</rt></ruby>に、あや<ruby>二重跳<rt>にじゅうと</rt></ruby>び・<ruby>交差二重跳<rt>こうさにじゅうと</rt></ruby>びなどの<ruby>発展技<rt>はってんわざ</rt></ruby>にも<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",note:"まずは<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>安定<rt>あんてい</rt></ruby>させよう。<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>は<ruby>無理<rt>むり</rt></ruby>のない<ruby>範囲<rt>はんい</rt></ruby>で。"},
+{id:"longrope",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/riku/expressions/07-encouraging.webp",navi:"リク",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"<ruby>先生<rt>せんせい</rt></ruby>や<ruby>大人<rt>おとな</rt></ruby>のいるところで、<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>って。"}
 ];
 const SKILLS=[
 {id:"rope-length",cat:"basic",name:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ",plain:"縄の長さ",lv:1,desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>んで、グリップがわきの<ruby>下<rt>した</rt></ruby>くらいに<ruby>来<rt>く</rt></ruby>る<ruby>長<rt>なが</rt></ruby>さが<ruby>目安<rt>めやす</rt></ruby>だよ。",point:"<ruby>長<rt>なが</rt></ruby>すぎると<ruby>回<rt>まわ</rt></ruby>しにくく、<ruby>短<rt>みじか</rt></ruby>すぎると<ruby>引<rt>ひ</rt></ruby>っかかりやすい。まず<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う<ruby>長<rt>なが</rt></ruby>さに<ruby>合<rt>あ</rt></ruby>わせよう。",pit:"<ruby>友<rt>とも</rt></ruby>だちの<ruby>縄<rt>なわ</rt></ruby>をそのまま<ruby>使<rt>つか</rt></ruby>うと、<ruby>長<rt>なが</rt></ruby>さが<ruby>合<rt>あ</rt></ruby>わないことがあるよ。",video:null},
@@ -655,242 +655,242 @@ const SKILLS=[
 
 const PRACTICE_GUIDES={
 "rope-length":{
-goal:"自分の体に合った長さに調整し、回しやすくする。",
+goal:"<ruby>自分<rt>じぶん</rt></ruby>の<ruby>体<rt>からだ</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った<ruby>長<rt>なが</rt></ruby>さに<ruby>調整<rt>ちょうせい</rt></ruby>し、<ruby>回<rt>まわ</rt></ruby>しやすくする。",
 steps:[
-{title:"縄の真ん中を足で踏む",body:"両足をそろえて縄の真ん中を踏み、左右のグリップを同じ高さに持ち上げよう。",focus:"左右の長さがそろっているかを確かめよう。"},
-{title:"グリップの高さを確かめる",body:"グリップがわきの下あたりに来る長さを目安にしよう。体格や跳び方によって合う長さは少し変わるよ。",focus:"長さの調整は先生に確認してもらおう。"},
-{title:"実際に回して確かめる",body:"前跳びを数回試し、縄が床に当たりすぎないか、足に引っかかりやすくないかを確認しよう。",focus:"一度に大きく変えず、少しずつ調整しよう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>足<rt>あし</rt></ruby>で<ruby>踏<rt>ふ</rt></ruby>む",body:"<ruby>両足<rt>りょうあし</rt></ruby>をそろえて<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み、<ruby>左右<rt>さゆう</rt></ruby>のグリップを<ruby>同<rt>おな</rt></ruby>じ<ruby>高<rt>たか</rt></ruby>さに<ruby>持<rt>も</rt></ruby>ち<ruby>上<rt>あ</rt></ruby>げよう。",focus:"<ruby>左右<rt>さゆう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さがそろっているかを<ruby>確<rt>たし</rt></ruby>かめよう。"},
+{title:"グリップの<ruby>高<rt>たか</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめる",body:"グリップがわきの<ruby>下<rt>した</rt></ruby>あたりに<ruby>来<rt>く</rt></ruby>る<ruby>長<rt>なが</rt></ruby>さを<ruby>目安<rt>めやす</rt></ruby>にしよう。<ruby>体格<rt>たいかく</rt></ruby>や<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>によって<ruby>合<rt>あ</rt></ruby>う<ruby>長<rt>なが</rt></ruby>さは<ruby>少<rt>すこ</rt></ruby>し<ruby>変<rt>か</rt></ruby>わるよ。",focus:"<ruby>長<rt>なが</rt></ruby>さの<ruby>調整<rt>ちょうせい</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>してもらおう。"},
+{title:"<ruby>実際<rt>じっさい</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>して<ruby>確<rt>たし</rt></ruby>かめる",body:"<ruby>前跳<rt>まえと</rt></ruby>びを<ruby>数回<rt>すうかい</rt></ruby><ruby>試<rt>ため</rt></ruby>し、<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりすぎないか、<ruby>足<rt>あし</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っかかりやすくないかを<ruby>確認<rt>かくにん</rt></ruby>しよう。",focus:"<ruby>一度<rt>いちど</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きく<ruby>変<rt>か</rt></ruby>えず、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>調整<rt>ちょうせい</rt></ruby>しよう。"}
 ],
 stuck:[
-{problem:"縄が床に強く当たる",try:"長すぎる可能性があるよ。グリップの高さと左右の長さをもう一度確かめよう。"},
-{problem:"頭や足に縄が当たりやすい",try:"短すぎる可能性もあるよ。先生と一緒に長さを確かめよう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>強<rt>つよ</rt></ruby>く<ruby>当<rt>あ</rt></ruby>たる",try:"<ruby>長<rt>なが</rt></ruby>すぎる<ruby>可能性<rt>かのうせい</rt></ruby>があるよ。グリップの<ruby>高<rt>たか</rt></ruby>さと<ruby>左右<rt>さゆう</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さをもう<ruby>一度<rt>いちど</rt></ruby><ruby>確<rt>たし</rt></ruby>かめよう。"},
+{problem:"<ruby>頭<rt>あたま</rt></ruby>や<ruby>足<rt>あし</rt></ruby>に<ruby>縄<rt>なわ</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たりやすい",try:"<ruby>短<rt>みじか</rt></ruby>すぎる<ruby>可能性<rt>かのうせい</rt></ruby>もあるよ。<ruby>先生<rt>せんせい</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>長<rt>なが</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめよう。"}
 ],
-check:"両足で縄の真ん中を踏み、左右のグリップが同じ高さになり、無理なく回せる。"
+check:"<ruby>両足<rt>りょうあし</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>み、<ruby>左右<rt>さゆう</rt></ruby>のグリップが<ruby>同<rt>おな</rt></ruby>じ<ruby>高<rt>たか</rt></ruby>さになり、<ruby>無理<rt>むり</rt></ruby>なく<ruby>回<rt>まわ</rt></ruby>せる。"
 },
 "grip":{
-goal:"腕に力を入れすぎず、手首を使って縄を回す。",
+goal:"<ruby>腕<rt>うで</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>を<ruby>入<rt>い</rt></ruby>れすぎず、<ruby>手首<rt>てくび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>す。",
 steps:[
-{title:"グリップを軽く持つ",body:"グリップをぎゅっと握りしめず、落とさない程度に軽く持とう。親指を添えて、手の中で安定させよう。",focus:"肩や首に余計な力が入っていないかな。"},
-{title:"手を体の横に置く",body:"肘を軽く曲げ、手を体の横から少し前に置こう。腕を大きく広げすぎないようにするよ。",focus:"手が体から離れすぎない位置を探そう。"},
-{title:"手首で小さく回す",body:"縄を持たずに手首を小さく回し、そのあと縄を持って横で回してみよう。",focus:"肩や腕全体ではなく、手首の動きで回せているかな。"}
+{title:"グリップを<ruby>軽<rt>かる</rt></ruby>く<ruby>持<rt>も</rt></ruby>つ",body:"グリップをぎゅっと<ruby>握<rt>にぎ</rt></ruby>りしめず、<ruby>落<rt>お</rt></ruby>とさない<ruby>程度<rt>ていど</rt></ruby>に<ruby>軽<rt>かる</rt></ruby>く<ruby>持<rt>も</rt></ruby>とう。<ruby>親指<rt>おやゆび</rt></ruby>を<ruby>添<rt>そ</rt></ruby>えて、<ruby>手<rt>て</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>安定<rt>あんてい</rt></ruby>させよう。",focus:"<ruby>肩<rt>かた</rt></ruby>や<ruby>首<rt>くび</rt></ruby>に<ruby>余計<rt>よけい</rt></ruby>な<ruby>力<rt>ちから</rt></ruby>が<ruby>入<rt>はい</rt></ruby>っていないかな。"},
+{title:"<ruby>手<rt>て</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>置<rt>お</rt></ruby>く",body:"<ruby>肘<rt>ひじ</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>く<ruby>曲<rt>ま</rt></ruby>げ、<ruby>手<rt>て</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>から<ruby>少<rt>すこ</rt></ruby>し<ruby>前<rt>まえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>こう。<ruby>腕<rt>うで</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>広<rt>ひろ</rt></ruby>げすぎないようにするよ。",focus:"<ruby>手<rt>て</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>から<ruby>離<rt>はな</rt></ruby>れすぎない<ruby>位置<rt>いち</rt></ruby>を<ruby>探<rt>さが</rt></ruby>そう。"},
+{title:"<ruby>手首<rt>てくび</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>回<rt>まわ</rt></ruby>す",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに<ruby>手首<rt>てくび</rt></ruby>を<ruby>小<rt>ちい</rt></ruby>さく<ruby>回<rt>まわ</rt></ruby>し、そのあと<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>してみよう。",focus:"<ruby>肩<rt>かた</rt></ruby>や<ruby>腕全体<rt>うでぜんたい</rt></ruby>ではなく、<ruby>手首<rt>てくび</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きで<ruby>回<rt>まわ</rt></ruby>せているかな。"}
 ],
 stuck:[
-{problem:"縄が大きく横に広がる",try:"肘を軽く曲げ、手を体の横に戻して小さく回してみよう。"},
-{problem:"肩に力が入る",try:"一度縄を置き、肩をゆっくり回して力を抜いてからやり直そう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>大<rt>おお</rt></ruby>きく<ruby>横<rt>よこ</rt></ruby>に<ruby>広<rt>ひろ</rt></ruby>がる",try:"<ruby>肘<rt>ひじ</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>く<ruby>曲<rt>ま</rt></ruby>げ、<ruby>手<rt>て</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>して<ruby>小<rt>ちい</rt></ruby>さく<ruby>回<rt>まわ</rt></ruby>してみよう。"},
+{problem:"<ruby>肩<rt>かた</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>が<ruby>入<rt>はい</rt></ruby>る",try:"<ruby>一度<rt>いちど</rt></ruby><ruby>縄<rt>なわ</rt></ruby>を<ruby>置<rt>お</rt></ruby>き、<ruby>肩<rt>かた</rt></ruby>をゆっくり<ruby>回<rt>まわ</rt></ruby>して<ruby>力<rt>ちから</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>いてからやり<ruby>直<rt>なお</rt></ruby>そう。"}
 ],
-check:"肩の力を抜き、手を体の横に置いて、手首で縄を小さく回せる。"
+check:"<ruby>肩<rt>かた</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>き、<ruby>手<rt>て</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>置<rt>お</rt></ruby>いて、<ruby>手首<rt>てくび</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>小<rt>ちい</rt></ruby>さく<ruby>回<rt>まわ</rt></ruby>せる。"
 },
 "front":{
-goal:"小さなジャンプと縄の回転を合わせ、同じリズムで跳ぶ。",
+goal:"<ruby>小<rt>ちい</rt></ruby>さなジャンプと<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせ、<ruby>同<rt>おな</rt></ruby>じリズムで<ruby>跳<rt>と</rt></ruby>ぶ。",
 steps:[
-{title:"縄なしで小さくジャンプ",body:"足をそろえて、その場で小さく跳ぼう。床の同じ場所に戻り、静かに着地するよ。",focus:"高く跳びすぎず、同じ場所で跳べているかな。"},
-{title:"縄を横で回す",body:"グリップを両手に持ち、縄を体の横で回そう。縄が床に当たる音を聞いてリズムをつかもう。",focus:"腕を大きく振らず、手首で回そう。"},
-{title:"1回ずつ跳ぶ",body:"縄を後ろに準備し、前に回して足元に来るタイミングで1回跳ぼう。1回できたら止まって整えよう。",focus:"縄を回すことと跳ぶことを同時に合わせよう。"},
-{title:"短い連続跳びにする",body:"1回跳びができたら、2回、3回と少しずつつなげよう。できる回数でいったん止めて大丈夫。",focus:"同じ高さ・同じ場所・同じリズムを意識しよう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>なしで<ruby>小<rt>ちい</rt></ruby>さくジャンプ",body:"<ruby>足<rt>あし</rt></ruby>をそろえて、その<ruby>場<rt>ば</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぼう。<ruby>床<rt>ゆか</rt></ruby>の<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>り、<ruby>静<rt>しず</rt></ruby>かに<ruby>着地<rt>ちゃくち</rt></ruby>するよ。",focus:"<ruby>高<rt>たか</rt></ruby>く<ruby>跳<rt>と</rt></ruby>びすぎず、<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>跳<rt>と</rt></ruby>べているかな。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>す",body:"グリップを<ruby>両手<rt>りょうて</rt></ruby>に<ruby>持<rt>も</rt></ruby>ち、<ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>そう。<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いてリズムをつかもう。",focus:"<ruby>腕<rt>うで</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>振<rt>ふ</rt></ruby>らず、<ruby>手首<rt>てくび</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>そう。"},
+{title:"1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>後<rt>うし</rt></ruby>ろに<ruby>準備<rt>じゅんび</rt></ruby>し、<ruby>前<rt>まえ</rt></ruby>に<ruby>回<rt>まわ</rt></ruby>して<ruby>足元<rt>あしもと</rt></ruby>に<ruby>来<rt>く</rt></ruby>るタイミングで1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>ぼう。1<ruby>回<rt>かい</rt></ruby>できたら<ruby>止<rt>と</rt></ruby>まって<ruby>整<rt>ととの</rt></ruby>えよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>すことと<ruby>跳<rt>と</rt></ruby>ぶことを<ruby>同時<rt>どうじ</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせよう。"},
+{title:"<ruby>短<rt>みじか</rt></ruby>い<ruby>連続跳<rt>れんぞくと</rt></ruby>びにする",body:"1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>びができたら、2<ruby>回<rt>かい</rt></ruby>、3<ruby>回<rt>かい</rt></ruby>と<ruby>少<rt>すこ</rt></ruby>しずつつなげよう。できる<ruby>回数<rt>かいすう</rt></ruby>でいったん<ruby>止<rt>と</rt></ruby>めて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。",focus:"<ruby>同<rt>おな</rt></ruby>じ<ruby>高<rt>たか</rt></ruby>さ・<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>・<ruby>同<rt>おな</rt></ruby>じリズムを<ruby>意識<rt>いしき</rt></ruby>しよう。"}
 ],
 stuck:[
-{problem:"縄が足に引っかかる",try:"縄を横で回す練習に戻り、縄が足元に来るタイミングを音で確かめよう。"},
-{problem:"ジャンプが大きくなって疲れる",try:"縄を置いて小さなジャンプに戻ろう。目印の中から出ないように跳ぶといいよ。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>足<rt>あし</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っかかる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>す<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>り、<ruby>縄<rt>なわ</rt></ruby>が<ruby>足元<rt>あしもと</rt></ruby>に<ruby>来<rt>く</rt></ruby>るタイミングを<ruby>音<rt>おと</rt></ruby>で<ruby>確<rt>たし</rt></ruby>かめよう。"},
+{problem:"ジャンプが<ruby>大<rt>おお</rt></ruby>きくなって<ruby>疲<rt>つか</rt></ruby>れる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて<ruby>小<rt>ちい</rt></ruby>さなジャンプに<ruby>戻<rt>もど</rt></ruby>ろう。<ruby>目印<rt>めじるし</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>出<rt>で</rt></ruby>ないように<ruby>跳<rt>と</rt></ruby>ぶといいよ。"}
 ],
-check:"同じ場所で小さく跳び、縄の回転に合わせて自分のリズムで続けられる。"
+check:"<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>び、<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>自分<rt>じぶん</rt></ruby>のリズムで<ruby>続<rt>つづ</rt></ruby>けられる。"
 },
 "back":{
-goal:"後ろから回る縄のリズムを感じ、前跳びと同じように小さく跳ぶ。",
+goal:"<ruby>後<rt>うし</rt></ruby>ろから<ruby>回<rt>まわ</rt></ruby>る<ruby>縄<rt>なわ</rt></ruby>のリズムを<ruby>感<rt>かん</rt></ruby>じ、<ruby>前跳<rt>まえと</rt></ruby>びと<ruby>同<rt>おな</rt></ruby>じように<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぶ。",
 steps:[
-{title:"縄なしでリズムジャンプ",body:"縄を持たずに、その場で小さく連続ジャンプをしよう。",focus:"同じ場所で、一定のリズムを保とう。"},
-{title:"後ろ回しをゆっくり試す",body:"縄を前に置き、後ろへ回す動きをゆっくり確かめよう。最初は跳ばずに、縄の通り道を感じよう。",focus:"手が後ろへ大きく開かないようにしよう。"},
-{title:"1回ずつ後ろ跳び",body:"縄が頭の後ろを通って足元へ来るタイミングで、小さく1回跳ぼう。できたら止まって、同じ動きを繰り返そう。",focus:"縄が見えにくいので、床に当たる音も手がかりにしよう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>なしでリズムジャンプ",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、その<ruby>場<rt>ば</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>連続<rt>れんぞく</rt></ruby>ジャンプをしよう。",focus:"<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で、<ruby>一定<rt>いってい</rt></ruby>のリズムを<ruby>保<rt>たも</rt></ruby>とう。"},
+{title:"<ruby>後<rt>うし</rt></ruby>ろ<ruby>回<rt>まわ</rt></ruby>しをゆっくり<ruby>試<rt>ため</rt></ruby>す",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>置<rt>お</rt></ruby>き、<ruby>後<rt>うし</rt></ruby>ろへ<ruby>回<rt>まわ</rt></ruby>す<ruby>動<rt>うご</rt></ruby>きをゆっくり<ruby>確<rt>たし</rt></ruby>かめよう。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>跳<rt>と</rt></ruby>ばずに、<ruby>縄<rt>なわ</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じよう。",focus:"<ruby>手<rt>て</rt></ruby>が<ruby>後<rt>うし</rt></ruby>ろへ<ruby>大<rt>おお</rt></ruby>きく<ruby>開<rt>ひら</rt></ruby>かないようにしよう。"},
+{title:"1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>後<rt>うし</rt></ruby>ろ<ruby>跳<rt>と</rt></ruby>び",body:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>頭<rt>あたま</rt></ruby>の<ruby>後<rt>うし</rt></ruby>ろを<ruby>通<rt>とお</rt></ruby>って<ruby>足元<rt>あしもと</rt></ruby>へ<ruby>来<rt>く</rt></ruby>るタイミングで、<ruby>小<rt>ちい</rt></ruby>さく1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>ぼう。できたら<ruby>止<rt>と</rt></ruby>まって、<ruby>同<rt>おな</rt></ruby>じ<ruby>動<rt>うご</rt></ruby>きを<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>そう。",focus:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>見<rt>み</rt></ruby>えにくいので、<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>も<ruby>手<rt>て</rt></ruby>がかりにしよう。"}
 ],
 stuck:[
-{problem:"縄が後ろで止まってしまう",try:"跳ばずに後ろ回しだけをゆっくり練習しよう。手の位置を体の横に戻そう。"},
-{problem:"タイミングが分からない",try:"前跳びでリズムを確かめてから、後ろ回しの音を聞いて1回ずつ試そう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>後<rt>うし</rt></ruby>ろで<ruby>止<rt>と</rt></ruby>まってしまう",try:"<ruby>跳<rt>と</rt></ruby>ばずに<ruby>後<rt>うし</rt></ruby>ろ<ruby>回<rt>まわ</rt></ruby>しだけをゆっくり<ruby>練習<rt>れんしゅう</rt></ruby>しよう。<ruby>手<rt>て</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>そう。"},
+{problem:"タイミングが<ruby>分<rt>わ</rt></ruby>からない",try:"<ruby>前跳<rt>まえと</rt></ruby>びでリズムを<ruby>確<rt>たし</rt></ruby>かめてから、<ruby>後<rt>うし</rt></ruby>ろ<ruby>回<rt>まわ</rt></ruby>しの<ruby>音<rt>おと</rt></ruby>を<ruby>聞<rt>き</rt></ruby>いて1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>試<rt>ため</rt></ruby>そう。"}
 ],
-check:"縄の動きと床に当たる音を手がかりに、後ろ跳びを1回ずつ合わせられる。"
+check:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きと<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>を<ruby>手<rt>て</rt></ruby>がかりに、<ruby>後<rt>うし</rt></ruby>ろ<ruby>跳<rt>と</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>合<rt>あ</rt></ruby>わせられる。"
 },
 "rhythm":{
-goal:"縄を使わずに、跳ぶタイミングと小さなジャンプのリズムを身に付ける。",
+goal:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずに、<ruby>跳<rt>と</rt></ruby>ぶタイミングと<ruby>小<rt>ちい</rt></ruby>さなジャンプのリズムを<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>ける。",
 steps:[
-{title:"両足で小さく跳ぶ",body:"足をそろえて、その場で小さく跳ぼう。床に描いた丸や線の中から出ないようにするよ。",focus:"同じ場所に着地できているかな。"},
-{title:"声に出してリズムをつくる",body:"「タン、タン」と声に出しながら、同じ速さで跳んでみよう。慣れたら少しゆっくり、少し速くしてみよう。",focus:"自分が無理なく続けられる速さを見つけよう。"},
-{title:"手の動きと合わせる",body:"小さくジャンプしながら、手首を回すまねをしよう。ジャンプと手の動きがばらばらにならないようにするよ。",focus:"できる速さで、動きをそろえよう。"}
+{title:"<ruby>両足<rt>りょうあし</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>足<rt>あし</rt></ruby>をそろえて、その<ruby>場<rt>ば</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぼう。<ruby>床<rt>ゆか</rt></ruby>に<ruby>描<rt>か</rt></ruby>いた<ruby>丸<rt>まる</rt></ruby>や<ruby>線<rt>せん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>から<ruby>出<rt>で</rt></ruby>ないようにするよ。",focus:"<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>着地<rt>ちゃくち</rt></ruby>できているかな。"},
+{title:"<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してリズムをつくる",body:"「タン、タン」と<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>しながら、<ruby>同<rt>おな</rt></ruby>じ<ruby>速<rt>はや</rt></ruby>さで<ruby>跳<rt>と</rt></ruby>んでみよう。<ruby>慣<rt>な</rt></ruby>れたら<ruby>少<rt>すこ</rt></ruby>しゆっくり、<ruby>少<rt>すこ</rt></ruby>し<ruby>速<rt>はや</rt></ruby>くしてみよう。",focus:"<ruby>自分<rt>じぶん</rt></ruby>が<ruby>無理<rt>むり</rt></ruby>なく<ruby>続<rt>つづ</rt></ruby>けられる<ruby>速<rt>はや</rt></ruby>さを<ruby>見<rt>み</rt></ruby>つけよう。"},
+{title:"<ruby>手<rt>て</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きと<ruby>合<rt>あ</rt></ruby>わせる",body:"<ruby>小<rt>ちい</rt></ruby>さくジャンプしながら、<ruby>手首<rt>てくび</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>すまねをしよう。ジャンプと<ruby>手<rt>て</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きがばらばらにならないようにするよ。",focus:"できる<ruby>速<rt>はや</rt></ruby>さで、<ruby>動<rt>うご</rt></ruby>きをそろえよう。"}
 ],
 stuck:[
-{problem:"跳ぶたびに前へ進んでしまう",try:"床に目印を置き、その場所から出ない小さなジャンプに戻ろう。"},
-{problem:"すぐに疲れてしまう",try:"連続して跳ぶ時間を短くし、休みながら少ない回数で練習しよう。"}
+{problem:"<ruby>跳<rt>と</rt></ruby>ぶたびに<ruby>前<rt>まえ</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>んでしまう",try:"<ruby>床<rt>ゆか</rt></ruby>に<ruby>目印<rt>めじるし</rt></ruby>を<ruby>置<rt>お</rt></ruby>き、その<ruby>場所<rt>ばしょ</rt></ruby>から<ruby>出<rt>で</rt></ruby>ない<ruby>小<rt>ちい</rt></ruby>さなジャンプに<ruby>戻<rt>もど</rt></ruby>ろう。"},
+{problem:"すぐに<ruby>疲<rt>つか</rt></ruby>れてしまう",try:"<ruby>連続<rt>れんぞく</rt></ruby>して<ruby>跳<rt>と</rt></ruby>ぶ<ruby>時間<rt>じかん</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>くし、<ruby>休<rt>やす</rt></ruby>みながら<ruby>少<rt>すこ</rt></ruby>ない<ruby>回数<rt>かいすう</rt></ruby>で<ruby>練習<rt>れんしゅう</rt></ruby>しよう。"}
 ],
-check:"縄なしで、同じ場所に小さくリズムよく跳び続けられる。"
+check:"<ruby>縄<rt>なわ</rt></ruby>なしで、<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>小<rt>ちい</rt></ruby>さくリズムよく<ruby>跳<rt>と</rt></ruby>び<ruby>続<rt>つづ</rt></ruby>けられる。"
 },
 "jog":{
-goal:"縄の回転に合わせて、左右の足を交互に動かす。",
+goal:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、<ruby>左右<rt>さゆう</rt></ruby>の<ruby>足<rt>あし</rt></ruby>を<ruby>交互<rt>こうご</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かす。",
 steps:[
-{title:"その場で足踏み",body:"縄を持たずに、その場で右、左と交互に足踏みしよう。",focus:"上半身を大きく揺らさず、リズムよく。"},
-{title:"片足ずつ軽く跳ぶ",body:"足踏みのリズムを残したまま、左右の足で軽く弾むように跳ぼう。",focus:"膝を高く上げすぎないようにしよう。"},
-{title:"縄を回して交互に跳ぶ",body:"縄を前から回し、縄1回転につき足を1回ずつ交互に出そう。まずは短い回数で試そう。",focus:"足を前に大きく出さず、体の真下で動かそう。"}
+{title:"その<ruby>場<rt>ば</rt></ruby>で<ruby>足踏<rt>あしぶ</rt></ruby>み",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、その<ruby>場<rt>ば</rt></ruby>で<ruby>右<rt>みぎ</rt></ruby>、<ruby>左<rt>ひだり</rt></ruby>と<ruby>交互<rt>こうご</rt></ruby>に<ruby>足踏<rt>あしぶ</rt></ruby>みしよう。",focus:"<ruby>上半身<rt>じょうはんしん</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>揺<rt>ゆ</rt></ruby>らさず、リズムよく。"},
+{title:"<ruby>片足<rt>かたあし</rt></ruby>ずつ<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>足踏<rt>あしぶ</rt></ruby>みのリズムを<ruby>残<rt>のこ</rt></ruby>したまま、<ruby>左右<rt>さゆう</rt></ruby>の<ruby>足<rt>あし</rt></ruby>で<ruby>軽<rt>かる</rt></ruby>く<ruby>弾<rt>はず</rt></ruby>むように<ruby>跳<rt>と</rt></ruby>ぼう。",focus:"<ruby>膝<rt>ひざ</rt></ruby>を<ruby>高<rt>たか</rt></ruby>く<ruby>上<rt>あ</rt></ruby>げすぎないようにしよう。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>して<ruby>交互<rt>こうご</rt></ruby>に<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>から<ruby>回<rt>まわ</rt></ruby>し、<ruby>縄<rt>なわ</rt></ruby>1<ruby>回転<rt>かいてん</rt></ruby>につき<ruby>足<rt>あし</rt></ruby>を1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>交互<rt>こうご</rt></ruby>に<ruby>出<rt>だ</rt></ruby>そう。まずは<ruby>短<rt>みじか</rt></ruby>い<ruby>回数<rt>かいすう</rt></ruby>で<ruby>試<rt>ため</rt></ruby>そう。",focus:"<ruby>足<rt>あし</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>に<ruby>大<rt>おお</rt></ruby>きく<ruby>出<rt>だ</rt></ruby>さず、<ruby>体<rt>からだ</rt></ruby>の<ruby>真下<rt>ました</rt></ruby>で<ruby>動<rt>うご</rt></ruby>かそう。"}
 ],
 stuck:[
-{problem:"足と縄のタイミングがずれる",try:"縄を置いて足踏みと片足ジャンプを練習し、リズムをそろえてから合わせよう。"},
-{problem:"足が前に出すぎる",try:"その場の目印を決め、その範囲で足を交互に動かそう。"}
+{problem:"<ruby>足<rt>あし</rt></ruby>と<ruby>縄<rt>なわ</rt></ruby>のタイミングがずれる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>置<rt>お</rt></ruby>いて<ruby>足踏<rt>あしぶ</rt></ruby>みと<ruby>片足<rt>かたあし</rt></ruby>ジャンプを<ruby>練習<rt>れんしゅう</rt></ruby>し、リズムをそろえてから<ruby>合<rt>あ</rt></ruby>わせよう。"},
+{problem:"<ruby>足<rt>あし</rt></ruby>が<ruby>前<rt>まえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>すぎる",try:"その<ruby>場<rt>ば</rt></ruby>の<ruby>目印<rt>めじるし</rt></ruby>を<ruby>決<rt>き</rt></ruby>め、その<ruby>範囲<rt>はんい</rt></ruby>で<ruby>足<rt>あし</rt></ruby>を<ruby>交互<rt>こうご</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かそう。"}
 ],
-check:"縄の回転に合わせて、左右の足を交互に動かせる。"
+check:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、<ruby>左右<rt>さゆう</rt></ruby>の<ruby>足<rt>あし</rt></ruby>を<ruby>交互<rt>こうご</rt></ruby>に<ruby>動<rt>うご</rt></ruby>かせる。"
 },
 "one-foot":{
-goal:"片足で軽く跳ぶ感覚をつかみ、左右それぞれで縄の回転に合わせる。",
+goal:"<ruby>片足<rt>かたあし</rt></ruby>で<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぶ<ruby>感覚<rt>かんかく</rt></ruby>をつかみ、<ruby>左右<rt>さゆう</rt></ruby>それぞれで<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせる。",
 steps:[
-{title:"縄なしで右足・左足",body:"縄を持たずに、右足で2〜3回、左足で2〜3回と軽く跳ぼう。",focus:"左右どちらかに偏らず、両方を試そう。"},
-{title:"縄を横で回しながら片足跳び",body:"縄を体の横で回し、縄のリズムに合わせて片足で跳ぶ動きを確かめよう。",focus:"跳ぶ足を途中で変えるときは、一度止まっても大丈夫。"},
-{title:"縄を通して片足跳び",body:"縄を回しながら、同じ足で1回ずつ跳ぼう。慣れたら反対の足でも行い、短い回数で比べてみよう。",focus:"足首や膝に痛みが出たらすぐに休もう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>なしで<ruby>右足<rt>みぎあし</rt></ruby>・<ruby>左足<rt>ひだりあし</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、<ruby>右足<rt>みぎあし</rt></ruby>で2〜3<ruby>回<rt>かい</rt></ruby>、<ruby>左足<rt>ひだりあし</rt></ruby>で2〜3<ruby>回<rt>かい</rt></ruby>と<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぼう。",focus:"<ruby>左右<rt>さゆう</rt></ruby>どちらかに<ruby>偏<rt>かたよ</rt></ruby>らず、<ruby>両方<rt>りょうほう</rt></ruby>を<ruby>試<rt>ため</rt></ruby>そう。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>しながら<ruby>片足跳<rt>かたあしと</rt></ruby>び",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>し、<ruby>縄<rt>なわ</rt></ruby>のリズムに<ruby>合<rt>あ</rt></ruby>わせて<ruby>片足<rt>かたあし</rt></ruby>で<ruby>跳<rt>と</rt></ruby>ぶ<ruby>動<rt>うご</rt></ruby>きを<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>跳<rt>と</rt></ruby>ぶ<ruby>足<rt>あし</rt></ruby>を<ruby>途中<rt>とちゅう</rt></ruby>で<ruby>変<rt>か</rt></ruby>えるときは、<ruby>一度<rt>いちど</rt></ruby><ruby>止<rt>と</rt></ruby>まっても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>片足跳<rt>かたあしと</rt></ruby>び",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>しながら、<ruby>同<rt>おな</rt></ruby>じ<ruby>足<rt>あし</rt></ruby>で1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>跳<rt>と</rt></ruby>ぼう。<ruby>慣<rt>な</rt></ruby>れたら<ruby>反対<rt>はんたい</rt></ruby>の<ruby>足<rt>あし</rt></ruby>でも<ruby>行<rt>おこな</rt></ruby>い、<ruby>短<rt>みじか</rt></ruby>い<ruby>回数<rt>かいすう</rt></ruby>で<ruby>比<rt>くら</rt></ruby>べてみよう。",focus:"<ruby>足首<rt>あしくび</rt></ruby>や<ruby>膝<rt>ひざ</rt></ruby>に<ruby>痛<rt>いた</rt></ruby>みが<ruby>出<rt>で</rt></ruby>たらすぐに<ruby>休<rt>やす</rt></ruby>もう。"}
 ],
 stuck:[
-{problem:"片足でバランスが取りにくい",try:"縄を使わず、壁や手すりの近くで安全に片足立ちと小さなジャンプを練習しよう。"},
-{problem:"片方の足だけ難しい",try:"できる側で動きを確かめてから、反対側は回数を少なくして試そう。"}
+{problem:"<ruby>片足<rt>かたあし</rt></ruby>でバランスが<ruby>取<rt>と</rt></ruby>りにくい",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わず、<ruby>壁<rt>かべ</rt></ruby>や<ruby>手<rt>て</rt></ruby>すりの<ruby>近<rt>ちか</rt></ruby>くで<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>片足<rt>かたあし</rt></ruby><ruby>立<rt>だ</rt></ruby>ちと<ruby>小<rt>ちい</rt></ruby>さなジャンプを<ruby>練習<rt>れんしゅう</rt></ruby>しよう。"},
+{problem:"<ruby>片方<rt>かたほう</rt></ruby>の<ruby>足<rt>あし</rt></ruby>だけ<ruby>難<rt>むずか</rt></ruby>しい",try:"できる<ruby>側<rt>がわ</rt></ruby>で<ruby>動<rt>うご</rt></ruby>きを<ruby>確<rt>たし</rt></ruby>かめてから、<ruby>反対<rt>はんたい</rt></ruby><ruby>側<rt>がわ</rt></ruby>は<ruby>回数<rt>かいすう</rt></ruby>を<ruby>少<rt>すこ</rt></ruby>なくして<ruby>試<rt>ため</rt></ruby>そう。"}
 ],
-check:"右足・左足の両方で、無理のない回数を片足跳びできる。"
+check:"<ruby>右足<rt>みぎあし</rt></ruby>・<ruby>左足<rt>ひだりあし</rt></ruby>の<ruby>両方<rt>りょうほう</rt></ruby>で、<ruby>無理<rt>むり</rt></ruby>のない<ruby>回数<rt>かいすう</rt></ruby>を<ruby>片足跳<rt>かたあしと</rt></ruby>びできる。"
 },
 "aya":{
-goal:"腕を開く動きと交差する動きを交互につなげる。",
+goal:"<ruby>腕<rt>うで</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く<ruby>動<rt>うご</rt></ruby>きと<ruby>交差<rt>こうさ</rt></ruby>する<ruby>動<rt>うご</rt></ruby>きを<ruby>交互<rt>こうご</rt></ruby>につなげる。",
 steps:[
-{title:"腕の開閉を練習",body:"縄を持たずに、胸の前で腕を交差する・開く動きを繰り返そう。",focus:"腕を交差するとき、手が体の前で重なるようにしよう。"},
-{title:"跳ばずに縄を交差させる",body:"縄を持って、体の横で回す動きから、胸の前で腕を交差させる動きへつなげよう。",focus:"縄が絡まないよう、ゆっくり動かそう。"},
-{title:"開く・交差を交互に跳ぶ",body:"前跳びを1回、交差跳びを1回というように、開く・交差の順で跳ぼう。",focus:"「開く、交差」のリズムを声に出してみよう。"}
+{title:"<ruby>腕<rt>うで</rt></ruby>の<ruby>開閉<rt>かいへい</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、<ruby>胸<rt>むね</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>する・<ruby>開<rt>ひら</rt></ruby>く<ruby>動<rt>うご</rt></ruby>きを<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>そう。",focus:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>するとき、<ruby>手<rt>て</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>重<rt>かさ</rt></ruby>なるようにしよう。"},
+{title:"<ruby>跳<rt>と</rt></ruby>ばずに<ruby>縄<rt>なわ</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>させる",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って、<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>す<ruby>動<rt>うご</rt></ruby>きから、<ruby>胸<rt>むね</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>させる<ruby>動<rt>うご</rt></ruby>きへつなげよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>絡<rt>から</rt></ruby>まないよう、ゆっくり<ruby>動<rt>うご</rt></ruby>かそう。"},
+{title:"<ruby>開<rt>ひら</rt></ruby>く・<ruby>交差<rt>こうさ</rt></ruby>を<ruby>交互<rt>こうご</rt></ruby>に<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>前跳<rt>まえと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby>、<ruby>交差跳<rt>こうさと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby>というように、<ruby>開<rt>ひら</rt></ruby>く・<ruby>交差<rt>こうさ</rt></ruby>の<ruby>順<rt>じゅん</rt></ruby>で<ruby>跳<rt>と</rt></ruby>ぼう。",focus:"「<ruby>開<rt>ひら</rt></ruby>く、<ruby>交差<rt>こうさ</rt></ruby>」のリズムを<ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>してみよう。"}
 ],
 stuck:[
-{problem:"交差した縄が小さくなる",try:"縄を使わずに腕を交差する位置を確かめ、手が体から離れすぎないようにしよう。"},
-{problem:"開く・交差の順番が分からなくなる",try:"まずは跳ばずに、腕の開閉だけをゆっくり交互に行おう。"}
+{problem:"<ruby>交差<rt>こうさ</rt></ruby>した<ruby>縄<rt>なわ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さくなる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わずに<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>する<ruby>位置<rt>いち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめ、<ruby>手<rt>て</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>から<ruby>離<rt>はな</rt></ruby>れすぎないようにしよう。"},
+{problem:"<ruby>開<rt>ひら</rt></ruby>く・<ruby>交差<rt>こうさ</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>が<ruby>分<rt>わ</rt></ruby>からなくなる",try:"まずは<ruby>跳<rt>と</rt></ruby>ばずに、<ruby>腕<rt>うで</rt></ruby>の<ruby>開閉<rt>かいへい</rt></ruby>だけをゆっくり<ruby>交互<rt>こうご</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>おう。"}
 ],
-check:"腕を開く動きと交差する動きを交互につなぎ、縄を通して跳べる。"
+check:"<ruby>腕<rt>うで</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>く<ruby>動<rt>うご</rt></ruby>きと<ruby>交差<rt>こうさ</rt></ruby>する<ruby>動<rt>うご</rt></ruby>きを<ruby>交互<rt>こうご</rt></ruby>につなぎ、<ruby>縄<rt>なわ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>跳<rt>と</rt></ruby>べる。"
 },
 "cross":{
-goal:"腕を交差した形を保ち、縄が通る輪をつくって跳ぶ。",
+goal:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>した<ruby>形<rt>かたち</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>縄<rt>なわ</rt></ruby>が<ruby>通<rt>とお</rt></ruby>る<ruby>輪<rt>わ</rt></ruby>をつくって<ruby>跳<rt>と</rt></ruby>ぶ。",
 steps:[
-{title:"交差する形をつくる",body:"縄を持たず、胸の前で腕を交差させよう。手の高さと位置を確かめよう。",focus:"腕を無理に引っ張らず、楽に保てる位置にしよう。"},
-{title:"交差したまま縄を回す",body:"縄を持って、まずは跳ばずに交差した腕で縄を回してみよう。",focus:"縄が体の前を通る輪の形を確かめよう。"},
-{title:"交差したまま1回跳ぶ",body:"縄を後ろから回し、交差した形を保って1回跳ぼう。できたら少しずつ回数を増やそう。",focus:"手の位置が高くなりすぎないようにしよう。"}
+{title:"<ruby>交差<rt>こうさ</rt></ruby>する<ruby>形<rt>かたち</rt></ruby>をつくる",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たず、<ruby>胸<rt>むね</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>させよう。<ruby>手<rt>て</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さと<ruby>位置<rt>いち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>腕<rt>うで</rt></ruby>を<ruby>無理<rt>むり</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っ<ruby>張<rt>ぱ</rt></ruby>らず、<ruby>楽<rt>らく</rt></ruby>に<ruby>保<rt>たも</rt></ruby>てる<ruby>位置<rt>いち</rt></ruby>にしよう。"},
+{title:"<ruby>交差<rt>こうさ</rt></ruby>したまま<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>す",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って、まずは<ruby>跳<rt>と</rt></ruby>ばずに<ruby>交差<rt>こうさ</rt></ruby>した<ruby>腕<rt>うで</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>してみよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>る<ruby>輪<rt>わ</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめよう。"},
+{title:"<ruby>交差<rt>こうさ</rt></ruby>したまま1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>後<rt>うし</rt></ruby>ろから<ruby>回<rt>まわ</rt></ruby>し、<ruby>交差<rt>こうさ</rt></ruby>した<ruby>形<rt>かたち</rt></ruby>を<ruby>保<rt>たも</rt></ruby>って1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>ぼう。できたら<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>回数<rt>かいすう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",focus:"<ruby>手<rt>て</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなりすぎないようにしよう。"}
 ],
 stuck:[
-{problem:"縄が足に引っかかる",try:"交差したときの縄の輪が小さくなっているかもしれないよ。縄を使わず腕の位置を確認しよう。"},
-{problem:"腕に力が入りすぎる",try:"交差を深くしすぎず、無理のない位置で縄を回そう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>足<rt>あし</rt></ruby>に<ruby>引<rt>ひ</rt></ruby>っかかる",try:"<ruby>交差<rt>こうさ</rt></ruby>したときの<ruby>縄<rt>なわ</rt></ruby>の<ruby>輪<rt>わ</rt></ruby>が<ruby>小<rt>ちい</rt></ruby>さくなっているかもしれないよ。<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>わず<ruby>腕<rt>うで</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう。"},
+{problem:"<ruby>腕<rt>うで</rt></ruby>に<ruby>力<rt>ちから</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りすぎる",try:"<ruby>交差<rt>こうさ</rt></ruby>を<ruby>深<rt>ふか</rt></ruby>くしすぎず、<ruby>無理<rt>むり</rt></ruby>のない<ruby>位置<rt>いち</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>そう。"}
 ],
-check:"腕を交差した形を保ち、縄を通して1回以上跳べる。"
+check:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>した<ruby>形<rt>かたち</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>縄<rt>なわ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して1<ruby>回<rt>かい</rt></ruby><ruby>以上<rt>いじょう</rt></ruby><ruby>跳<rt>と</rt></ruby>べる。"
 },
 "side":{
-goal:"体の横で縄を振る動きから、縄を通して跳ぶ動きへつなげる。",
+goal:"<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きから、<ruby>縄<rt>なわ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>跳<rt>と</rt></ruby>ぶ<ruby>動<rt>うご</rt></ruby>きへつなげる。",
 steps:[
-{title:"体の横で縄を振る",body:"縄を両手で持ち、体の横で左右に振ろう。跳ばずに縄の動きを確かめるよ。",focus:"周りに人がいない広い場所で行おう。"},
-{title:"縄を横から前へ送る",body:"体の横で振った縄を、頭の上を通して前へ送る動きをゆっくり練習しよう。",focus:"縄の通り道を目で追い、急がずに行おう。"},
-{title:"横振りから跳ぶ",body:"側振りをしてから縄を前へ送り、足元に来るタイミングで軽く跳ぼう。",focus:"振る動きと跳ぶ動きを分けてから合わせよう。"}
+{title:"<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>る",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>両手<rt>りょうて</rt></ruby>で<ruby>持<rt>も</rt></ruby>ち、<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>左右<rt>さゆう</rt></ruby>に<ruby>振<rt>ふ</rt></ruby>ろう。<ruby>跳<rt>と</rt></ruby>ばずに<ruby>縄<rt>なわ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>確<rt>たし</rt></ruby>かめるよ。",focus:"<ruby>周<rt>まわ</rt></ruby>りに<ruby>人<rt>ひと</rt></ruby>がいない<ruby>広<rt>ひろ</rt></ruby>い<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>行<rt>おこな</rt></ruby>おう。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>から<ruby>前<rt>まえ</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>る",body:"<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>振<rt>ふ</rt></ruby>った<ruby>縄<rt>なわ</rt></ruby>を、<ruby>頭<rt>あたま</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>して<ruby>前<rt>まえ</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きをゆっくり<ruby>練習<rt>れんしゅう</rt></ruby>しよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>目<rt>め</rt></ruby>で<ruby>追<rt>お</rt></ruby>い、<ruby>急<rt>いそ</rt></ruby>がずに<ruby>行<rt>おこな</rt></ruby>おう。"},
+{title:"<ruby>横振<rt>よこぶ</rt></ruby>りから<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>側振<rt>そくしん</rt></ruby>りをしてから<ruby>縄<rt>なわ</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>り、<ruby>足元<rt>あしもと</rt></ruby>に<ruby>来<rt>く</rt></ruby>るタイミングで<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぼう。",focus:"<ruby>振<rt>ふ</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きと<ruby>跳<rt>と</rt></ruby>ぶ<ruby>動<rt>うご</rt></ruby>きを<ruby>分<rt>わ</rt></ruby>けてから<ruby>合<rt>あ</rt></ruby>わせよう。"}
 ],
 stuck:[
-{problem:"縄が体に当たりそうになる",try:"縄を短く振り回さず、体の横で小さく動かす練習に戻ろう。"},
-{problem:"横振りから跳ぶタイミングが合わない",try:"跳ばずに、横振りから前へ送る動きだけをゆっくり繰り返そう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>体<rt>からだ</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりそうになる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>短<rt>みじか</rt></ruby>く<ruby>振<rt>ふ</rt></ruby>り<ruby>回<rt>まわ</rt></ruby>さず、<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>動<rt>うご</rt></ruby>かす<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ろう。"},
+{problem:"<ruby>横振<rt>よこぶ</rt></ruby>りから<ruby>跳<rt>と</rt></ruby>ぶタイミングが<ruby>合<rt>あ</rt></ruby>わない",try:"<ruby>跳<rt>と</rt></ruby>ばずに、<ruby>横振<rt>よこぶ</rt></ruby>りから<ruby>前<rt>まえ</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きだけをゆっくり<ruby>繰<rt>く</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>そう。"}
 ],
-check:"側振りから縄を前へ送り、タイミングを合わせて跳べる。"
+check:"<ruby>側振<rt>そくしん</rt></ruby>りから<ruby>縄<rt>なわ</rt></ruby>を<ruby>前<rt>まえ</rt></ruby>へ<ruby>送<rt>おく</rt></ruby>り、タイミングを<ruby>合<rt>あ</rt></ruby>わせて<ruby>跳<rt>と</rt></ruby>べる。"
 },
 "double":{
-goal:"ジャンプの高さと手首の速い回転を合わせ、二重跳びを1回成功させる。",
+goal:"ジャンプの<ruby>高<rt>たか</rt></ruby>さと<ruby>手首<rt>てくび</rt></ruby>の<ruby>速<rt>はや</rt></ruby>い<ruby>回転<rt>かいてん</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせ、<ruby>二重跳<rt>にじゅうと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby><ruby>成功<rt>せいこう</rt></ruby>させる。",
 steps:[
-{title:"縄なしで少し高く跳ぶ",body:"縄を持たずに、両足で軽く弾み、同じ場所に着地しよう。高く跳びすぎず、着地を安定させるよ。",focus:"膝を固めず、静かに着地しよう。"},
-{title:"手首を速く回す",body:"縄を横で回し、手首を使って速く回す感覚をつかもう。腕全体を大きく振らないようにするよ。",focus:"肩の力を抜き、小さく速く回そう。"},
-{title:"1回のジャンプで2回回す",body:"1回のジャンプの間に縄を2回通すことを目指そう。まずは1回成功したら十分。",focus:"跳ぶ動きと縄の回転を合わせることを意識しよう。"},
-{title:"二重跳びの後につなぐ",body:"二重跳びが1回できたら、前跳びを1回はさんで整えよう。安定してきたら、連続にも挑戦できるよ。",focus:"連続回数を急いで増やさず、1回の動きを丁寧にしよう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>なしで<ruby>少<rt>すこ</rt></ruby>し<ruby>高<rt>たか</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、<ruby>両足<rt>りょうあし</rt></ruby>で<ruby>軽<rt>かる</rt></ruby>く<ruby>弾<rt>はず</rt></ruby>み、<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>着地<rt>ちゃくち</rt></ruby>しよう。<ruby>高<rt>たか</rt></ruby>く<ruby>跳<rt>と</rt></ruby>びすぎず、<ruby>着地<rt>ちゃくち</rt></ruby>を<ruby>安定<rt>あんてい</rt></ruby>させるよ。",focus:"<ruby>膝<rt>ひざ</rt></ruby>を<ruby>固<rt>かた</rt></ruby>めず、<ruby>静<rt>しず</rt></ruby>かに<ruby>着地<rt>ちゃくち</rt></ruby>しよう。"},
+{title:"<ruby>手首<rt>てくび</rt></ruby>を<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>す",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>し、<ruby>手首<rt>てくび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>す<ruby>感覚<rt>かんかく</rt></ruby>をつかもう。<ruby>腕全体<rt>うでぜんたい</rt></ruby>を<ruby>大<rt>おお</rt></ruby>きく<ruby>振<rt>ふ</rt></ruby>らないようにするよ。",focus:"<ruby>肩<rt>かた</rt></ruby>の<ruby>力<rt>ちから</rt></ruby>を<ruby>抜<rt>ぬ</rt></ruby>き、<ruby>小<rt>ちい</rt></ruby>さく<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>そう。"},
+{title:"1<ruby>回<rt>かい</rt></ruby>のジャンプで2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す",body:"1<ruby>回<rt>かい</rt></ruby>のジャンプの<ruby>間<rt>あいだ</rt></ruby>に<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>通<rt>とお</rt></ruby>すことを<ruby>目<rt>め</rt></ruby><ruby>指<rt>ざ</rt></ruby>そう。まずは1<ruby>回<rt>かい</rt></ruby><ruby>成功<rt>せいこう</rt></ruby>したら<ruby>十分<rt>じゅうぶん</rt></ruby>。",focus:"<ruby>跳<rt>と</rt></ruby>ぶ<ruby>動<rt>うご</rt></ruby>きと<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせることを<ruby>意識<rt>いしき</rt></ruby>しよう。"},
+{title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>後<rt>あと</rt></ruby>につなぐ",body:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びが1<ruby>回<rt>かい</rt></ruby>できたら、<ruby>前跳<rt>まえと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby>はさんで<ruby>整<rt>ととの</rt></ruby>えよう。<ruby>安定<rt>あんてい</rt></ruby>してきたら、<ruby>連続<rt>れんぞく</rt></ruby>にも<ruby>挑戦<rt>ちょうせん</rt></ruby>できるよ。",focus:"<ruby>連続<rt>れんぞく</rt></ruby><ruby>回数<rt>かいすう</rt></ruby>を<ruby>急<rt>いそ</rt></ruby>いで<ruby>増<rt>ふ</rt></ruby>やさず、1<ruby>回<rt>かい</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>丁寧<rt>ていねい</rt></ruby>にしよう。"}
 ],
 stuck:[
-{problem:"縄が2回転する前に着地する",try:"縄を持たずにジャンプする練習と、横で速く回す練習を別々に行ってから合わせよう。"},
-{problem:"縄が頭や足に当たる",try:"縄の長さと手の位置を確認し、まずは横回しで回転の速さを確かめよう。"},
-{problem:"連続しようとすると崩れる",try:"二重跳び1回の後に前跳びを入れ、姿勢とリズムを整える練習に戻ろう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が2<ruby>回転<rt>かいてん</rt></ruby>する<ruby>前<rt>まえ</rt></ruby>に<ruby>着地<rt>ちゃくち</rt></ruby>する",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずにジャンプする<ruby>練習<rt>れんしゅう</rt></ruby>と、<ruby>横<rt>よこ</rt></ruby>で<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>す<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>別々<rt>べつべつ</rt></ruby>に<ruby>行<rt>おこな</rt></ruby>ってから<ruby>合<rt>あ</rt></ruby>わせよう。"},
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>頭<rt>あたま</rt></ruby>や<ruby>足<rt>あし</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる",try:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さと<ruby>手<rt>て</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、まずは<ruby>横回<rt>よこまわ</rt></ruby>しで<ruby>回転<rt>かいてん</rt></ruby>の<ruby>速<rt>はや</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめよう。"},
+{problem:"<ruby>連続<rt>れんぞく</rt></ruby>しようとすると<ruby>崩<rt>くず</rt></ruby>れる",try:"<ruby>二重跳<rt>にじゅうと</rt></ruby>び1<ruby>回<rt>かい</rt></ruby>の<ruby>後<rt>あと</rt></ruby>に<ruby>前跳<rt>まえと</rt></ruby>びを<ruby>入<rt>い</rt></ruby>れ、<ruby>姿勢<rt>しせい</rt></ruby>とリズムを<ruby>整<rt>ととの</rt></ruby>える<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ろう。"}
 ],
-check:"高く跳びすぎず、1回のジャンプ中に縄を2回回せる。"
+check:"<ruby>高<rt>たか</rt></ruby>く<ruby>跳<rt>と</rt></ruby>びすぎず、1<ruby>回<rt>かい</rt></ruby>のジャンプ<ruby>中<rt>なか</rt></ruby>に<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>せる。"
 },
 "aya-double":{
-goal:"二重跳びの回転に、腕を交差させる動きを加える。",
+goal:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>に、<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>させる<ruby>動<rt>うご</rt></ruby>きを<ruby>加<rt>くわ</rt></ruby>える。",
 steps:[
-{title:"二重跳びの基本を確かめる",body:"まず二重跳びを1回、安定してできるか確かめよう。まだ難しいときは二重跳びの練習に戻ろう。",focus:"基本の二重跳びが先。無理に先へ進まなくていいよ。"},
-{title:"あや跳びの腕の動きを確認",body:"縄を持たずに、ジャンプと腕の開閉・交差を合わせる動きをゆっくり確かめよう。",focus:"腕を交差する位置を体の前で確認しよう。"},
-{title:"あや二重跳びを1回試す",body:"二重跳びの回転の中に交差する動きを入れてみよう。うまくいかないときは、腕の動きと縄の回転を分けて練習しよう。",focus:"成功回数より、正しい動きで試せたことを大切にしよう。"}
+{title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>基本<rt>きほん</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめる",body:"まず<ruby>二重跳<rt>にじゅうと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby>、<ruby>安定<rt>あんてい</rt></ruby>してできるか<ruby>確<rt>たし</rt></ruby>かめよう。まだ<ruby>難<rt>むずか</rt></ruby>しいときは<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ろう。",focus:"<ruby>基本<rt>きほん</rt></ruby>の<ruby>二重跳<rt>にじゅうと</rt></ruby>びが<ruby>先<rt>さき</rt></ruby>。<ruby>無理<rt>むり</rt></ruby>に<ruby>先<rt>さき</rt></ruby>へ<ruby>進<rt>すす</rt></ruby>まなくていいよ。"},
+{title:"あや<ruby>跳<rt>と</rt></ruby>びの<ruby>腕<rt>うで</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>確認<rt>かくにん</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>持<rt>も</rt></ruby>たずに、ジャンプと<ruby>腕<rt>うで</rt></ruby>の<ruby>開閉<rt>かいへい</rt></ruby>・<ruby>交差<rt>こうさ</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>動<rt>うご</rt></ruby>きをゆっくり<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>する<ruby>位置<rt>いち</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>で<ruby>確認<rt>かくにん</rt></ruby>しよう。"},
+{title:"あや<ruby>二重跳<rt>にじゅうと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby><ruby>試<rt>ため</rt></ruby>す",body:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>の<ruby>中<rt>なか</rt></ruby>に<ruby>交差<rt>こうさ</rt></ruby>する<ruby>動<rt>うご</rt></ruby>きを<ruby>入<rt>い</rt></ruby>れてみよう。うまくいかないときは、<ruby>腕<rt>うで</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きと<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>を<ruby>分<rt>わ</rt></ruby>けて<ruby>練習<rt>れんしゅう</rt></ruby>しよう。",focus:"<ruby>成功<rt>せいこう</rt></ruby><ruby>回数<rt>かいすう</rt></ruby>より、<ruby>正<rt>ただ</rt></ruby>しい<ruby>動<rt>うご</rt></ruby>きで<ruby>試<rt>ため</rt></ruby>せたことを<ruby>大切<rt>たいせつ</rt></ruby>にしよう。"}
 ],
 stuck:[
-{problem:"二重跳び自体が安定しない",try:"あや二重跳びではなく、二重跳びの練習に戻ろう。"},
-{problem:"交差した縄が引っかかる",try:"縄なしで腕の開閉と交差を確認してから、縄を使ってゆっくり試そう。"}
+{problem:"<ruby>二重跳<rt>にじゅうと</rt></ruby>び<ruby>自体<rt>じたい</rt></ruby>が<ruby>安定<rt>あんてい</rt></ruby>しない",try:"あや<ruby>二重跳<rt>にじゅうと</rt></ruby>びではなく、<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ろう。"},
+{problem:"<ruby>交差<rt>こうさ</rt></ruby>した<ruby>縄<rt>なわ</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>っかかる",try:"<ruby>縄<rt>なわ</rt></ruby>なしで<ruby>腕<rt>うで</rt></ruby>の<ruby>開閉<rt>かいへい</rt></ruby>と<ruby>交差<rt>こうさ</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してから、<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>ってゆっくり<ruby>試<rt>ため</rt></ruby>そう。"}
 ],
-check:"二重跳びの回転に腕の交差を加え、無理のない形で1回試せる。"
+check:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>に<ruby>腕<rt>うで</rt></ruby>の<ruby>交差<rt>こうさ</rt></ruby>を<ruby>加<rt>くわ</rt></ruby>え、<ruby>無理<rt>むり</rt></ruby>のない<ruby>形<rt>かたち</rt></ruby>で1<ruby>回<rt>かい</rt></ruby><ruby>試<rt>ため</rt></ruby>せる。"
 },
 "cross-double":{
-goal:"腕を交差したまま、二重跳びの回転を合わせる。",
+goal:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>したまま、<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる。",
 steps:[
-{title:"交差跳びを確かめる",body:"まず交差跳びが1回できるか確認しよう。交差した腕で縄を通す感覚をつかむよ。",focus:"交差跳びが難しいときは、先にそちらを練習しよう。"},
-{title:"二重跳びの回転を確認",body:"縄を横で速く回し、手首を使う感覚を確かめよう。",focus:"腕全体を振らず、手首を使おう。"},
-{title:"交差二重跳びを1回試す",body:"交差した腕の形を保ち、1回のジャンプで縄を2回回すことに挑戦しよう。",focus:"無理に連続させず、1回ずつ確かめよう。"}
+{title:"<ruby>交差跳<rt>こうさと</rt></ruby>びを<ruby>確<rt>たし</rt></ruby>かめる",body:"まず<ruby>交差跳<rt>こうさと</rt></ruby>びが1<ruby>回<rt>かい</rt></ruby>できるか<ruby>確認<rt>かくにん</rt></ruby>しよう。<ruby>交差<rt>こうさ</rt></ruby>した<ruby>腕<rt>うで</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>を<ruby>通<rt>とお</rt></ruby>す<ruby>感覚<rt>かんかく</rt></ruby>をつかむよ。",focus:"<ruby>交差跳<rt>こうさと</rt></ruby>びが<ruby>難<rt>むずか</rt></ruby>しいときは、<ruby>先<rt>さき</rt></ruby>にそちらを<ruby>練習<rt>れんしゅう</rt></ruby>しよう。"},
+{title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>で<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>し、<ruby>手首<rt>てくび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>腕全体<rt>うでぜんたい</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>らず、<ruby>手首<rt>てくび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>おう。"},
+{title:"<ruby>交差二重跳<rt>こうさにじゅうと</rt></ruby>びを1<ruby>回<rt>かい</rt></ruby><ruby>試<rt>ため</rt></ruby>す",body:"<ruby>交差<rt>こうさ</rt></ruby>した<ruby>腕<rt>うで</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>すことに<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",focus:"<ruby>無理<rt>むり</rt></ruby>に<ruby>連続<rt>れんぞく</rt></ruby>させず、1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>確<rt>たし</rt></ruby>かめよう。"}
 ],
 stuck:[
-{problem:"交差跳びが安定しない",try:"交差跳びの腕の位置を先に確認しよう。"},
-{problem:"縄が2回転しない",try:"二重跳びの横回し練習に戻り、回転の速さを確かめよう。"}
+{problem:"<ruby>交差跳<rt>こうさと</rt></ruby>びが<ruby>安定<rt>あんてい</rt></ruby>しない",try:"<ruby>交差跳<rt>こうさと</rt></ruby>びの<ruby>腕<rt>うで</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>しよう。"},
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が2<ruby>回転<rt>かいてん</rt></ruby>しない",try:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>横回<rt>よこまわ</rt></ruby>し<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>り、<ruby>回転<rt>かいてん</rt></ruby>の<ruby>速<rt>はや</rt></ruby>さを<ruby>確<rt>たし</rt></ruby>かめよう。"}
 ],
-check:"交差した腕の形を保ち、二重跳びの回転を1回試せる。"
+check:"<ruby>交差<rt>こうさ</rt></ruby>した<ruby>腕<rt>うで</rt></ruby>の<ruby>形<rt>かたち</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ち、<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>回転<rt>かいてん</rt></ruby>を1<ruby>回<rt>かい</rt></ruby><ruby>試<rt>ため</rt></ruby>せる。"
 },
 "triple":{
-goal:"二重跳びの動きを土台に、縄を3回回す発展技に挑戦する。",
+goal:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>動<rt>うご</rt></ruby>きを<ruby>土台<rt>どだい</rt></ruby>に、<ruby>縄<rt>なわ</rt></ruby>を3<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>発展技<rt>はってんわざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>する。",
 steps:[
-{title:"二重跳びを安定させる",body:"二重跳びを落ち着いて跳べるか確認しよう。基本が不安定なときは、三重跳びに進まず二重跳びを練習しよう。",focus:"二重跳びを安定させることが先だよ。"},
-{title:"縄の回転を分けて練習",body:"縄を体の横で回し、手首を使って速く回す感覚を確かめよう。",focus:"腕や肩を無理に振り回さないようにしよう。"},
-{title:"先生と相談して挑戦",body:"十分な準備ができたら、先生に動きを見てもらいながら、無理のない範囲で1回だけ挑戦しよう。",focus:"何度も続けて挑戦しなくて大丈夫。痛みや違和感があれば中止しよう。"}
+{title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>安定<rt>あんてい</rt></ruby>させる",body:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>跳<rt>と</rt></ruby>べるか<ruby>確認<rt>かくにん</rt></ruby>しよう。<ruby>基本<rt>きほん</rt></ruby>が<ruby>不安定<rt>ふあんてい</rt></ruby>なときは、<ruby>三重跳<rt>さんじゅうと</rt></ruby>びに<ruby>進<rt>すす</rt></ruby>まず<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>練習<rt>れんしゅう</rt></ruby>しよう。",focus:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びを<ruby>安定<rt>あんてい</rt></ruby>させることが<ruby>先<rt>さき</rt></ruby>だよ。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>を<ruby>分<rt>わ</rt></ruby>けて<ruby>練習<rt>れんしゅう</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で<ruby>回<rt>まわ</rt></ruby>し、<ruby>手首<rt>てくび</rt></ruby>を<ruby>使<rt>つか</rt></ruby>って<ruby>速<rt>はや</rt></ruby>く<ruby>回<rt>まわ</rt></ruby>す<ruby>感覚<rt>かんかく</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>腕<rt>うで</rt></ruby>や<ruby>肩<rt>かた</rt></ruby>を<ruby>無理<rt>むり</rt></ruby>に<ruby>振<rt>ふ</rt></ruby>り<ruby>回<rt>まわ</rt></ruby>さないようにしよう。"},
+{title:"<ruby>先生<rt>せんせい</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>して<ruby>挑戦<rt>ちょうせん</rt></ruby>",body:"<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>準備<rt>じゅんび</rt></ruby>ができたら、<ruby>先生<rt>せんせい</rt></ruby>に<ruby>動<rt>うご</rt></ruby>きを<ruby>見<rt>み</rt></ruby>てもらいながら、<ruby>無理<rt>むり</rt></ruby>のない<ruby>範囲<rt>はんい</rt></ruby>で1<ruby>回<rt>かい</rt></ruby>だけ<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",focus:"<ruby>何度<rt>なんど</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>けて<ruby>挑戦<rt>ちょうせん</rt></ruby>しなくて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。<ruby>痛<rt>いた</rt></ruby>みや<ruby>違和感<rt>いわかん</rt></ruby>があれば<ruby>中止<rt>ちゅうし</rt></ruby>しよう。"}
 ],
 stuck:[
-{problem:"二重跳びがまだ安定しない",try:"三重跳びはお休みして、二重跳びの練習を続けよう。"},
-{problem:"着地で足首に負担を感じる",try:"すぐに練習をやめて休もう。痛みが続くときは先生や保護者に伝えよう。"}
+{problem:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びがまだ<ruby>安定<rt>あんてい</rt></ruby>しない",try:"<ruby>三重跳<rt>さんじゅうと</rt></ruby>びはお<ruby>休<rt>やす</rt></ruby>みして、<ruby>二重跳<rt>にじゅうと</rt></ruby>びの<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けよう。"},
+{problem:"<ruby>着地<rt>ちゃくち</rt></ruby>で<ruby>足首<rt>あしくび</rt></ruby>に<ruby>負担<rt>ふたん</rt></ruby>を<ruby>感<rt>かん</rt></ruby>じる",try:"すぐに<ruby>練習<rt>れんしゅう</rt></ruby>をやめて<ruby>休<rt>やす</rt></ruby>もう。<ruby>痛<rt>いた</rt></ruby>みが<ruby>続<rt>つづ</rt></ruby>くときは<ruby>先生<rt>せんせい</rt></ruby>や<ruby>保護者<rt>ほごしゃ</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>えよう。"}
 ],
-check:"二重跳びが安定していることを確かめ、先生と相談しながら安全に挑戦できる。"
+check:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びが<ruby>安定<rt>あんてい</rt></ruby>していることを<ruby>確<rt>たし</rt></ruby>かめ、<ruby>先生<rt>せんせい</rt></ruby>と<ruby>相談<rt>そうだん</rt></ruby>しながら<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>できる。"
 },
 "long-turn":{
-goal:"2人の回し手が同じリズムで、安定して縄を回す。",
+goal:"2<ruby>人<rt>にん</rt></ruby>の<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じリズムで、<ruby>安定<rt>あんてい</rt></ruby>して<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>す。",
 steps:[
-{title:"立つ位置と持ち方を決める",body:"2人で縄の両端を持ち、引っ張りすぎず、周りの人と十分な間隔を取ろう。",focus:"縄の長さと立つ位置を先生と確認しよう。"},
-{title:"ゆっくり同じ向きに回す",body:"2人で声をかけ、同じ速さでゆっくり回そう。最初は跳ぶ人を入れずに練習するよ。",focus:"片方だけ速くならないようにしよう。"},
-{title:"床に当たる音をそろえる",body:"縄が床に当たる音が同じリズムになるように回し続けよう。",focus:"音と縄の高さを見ながら、安定した速さを保とう。"}
+{title:"<ruby>立<rt>た</rt></ruby>つ<ruby>位置<rt>いち</rt></ruby>と<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>を<ruby>決<rt>き</rt></ruby>める",body:"2<ruby>人<rt>にん</rt></ruby>で<ruby>縄<rt>なわ</rt></ruby>の<ruby>両端<rt>りょうはし</rt></ruby>を<ruby>持<rt>も</rt></ruby>ち、<ruby>引<rt>ひ</rt></ruby>っ<ruby>張<rt>ぱ</rt></ruby>りすぎず、<ruby>周<rt>まわ</rt></ruby>りの<ruby>人<rt>ひと</rt></ruby>と<ruby>十分<rt>じゅうぶん</rt></ruby>な<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>取<rt>と</rt></ruby>ろう。",focus:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さと<ruby>立<rt>た</rt></ruby>つ<ruby>位置<rt>いち</rt></ruby>を<ruby>先生<rt>せんせい</rt></ruby>と<ruby>確認<rt>かくにん</rt></ruby>しよう。"},
+{title:"ゆっくり<ruby>同<rt>おな</rt></ruby>じ<ruby>向<rt>む</rt></ruby>きに<ruby>回<rt>まわ</rt></ruby>す",body:"2<ruby>人<rt>にん</rt></ruby>で<ruby>声<rt>こえ</rt></ruby>をかけ、<ruby>同<rt>おな</rt></ruby>じ<ruby>速<rt>はや</rt></ruby>さでゆっくり<ruby>回<rt>まわ</rt></ruby>そう。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>を<ruby>入<rt>い</rt></ruby>れずに<ruby>練習<rt>れんしゅう</rt></ruby>するよ。",focus:"<ruby>片方<rt>かたほう</rt></ruby>だけ<ruby>速<rt>はや</rt></ruby>くならないようにしよう。"},
+{title:"<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>をそろえる",body:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>が<ruby>同<rt>おな</rt></ruby>じリズムになるように<ruby>回<rt>まわ</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けよう。",focus:"<ruby>音<rt>おと</rt></ruby>と<ruby>縄<rt>なわ</rt></ruby>の<ruby>高<rt>たか</rt></ruby>さを<ruby>見<rt>み</rt></ruby>ながら、<ruby>安定<rt>あんてい</rt></ruby>した<ruby>速<rt>はや</rt></ruby>さを<ruby>保<rt>たも</rt></ruby>とう。"}
 ],
 stuck:[
-{problem:"左右の回転がずれる",try:"いったん止めて、声を出してからゆっくり回し始めよう。"},
-{problem:"縄が高く上がりすぎる",try:"縄の弧を低く保ち、床に当たる位置をそろえよう。"}
+{problem:"<ruby>左右<rt>さゆう</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>がずれる",try:"いったん<ruby>止<rt>と</rt></ruby>めて、<ruby>声<rt>こえ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してからゆっくり<ruby>回<rt>まわ</rt></ruby>し<ruby>始<rt>はじ</rt></ruby>めよう。"},
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>高<rt>たか</rt></ruby>く<ruby>上<rt>あ</rt></ruby>がりすぎる",try:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>弧<rt>こ</rt></ruby>を<ruby>低<rt>ひく</rt></ruby>く<ruby>保<rt>たも</rt></ruby>ち、<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>位置<rt>いち</rt></ruby>をそろえよう。"}
 ],
-check:"2人で声をかけ合い、同じリズムで縄を回し続けられる。"
+check:"2<ruby>人<rt>にん</rt></ruby>で<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>い、<ruby>同<rt>おな</rt></ruby>じリズムで<ruby>縄<rt>なわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>し<ruby>続<rt>つづ</rt></ruby>けられる。"
 },
 "long-enter":{
-goal:"回る縄の動きを見て、安全に入るタイミングをつかむ。",
+goal:"<ruby>回<rt>まわ</rt></ruby>る<ruby>縄<rt>なわ</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>見<rt>み</rt></ruby>て、<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るタイミングをつかむ。",
 steps:[
-{title:"縄の外から動きを見る",body:"縄に近づきすぎず、安全な待つ場所から回る向きと床に当たる位置を観察しよう。",focus:"縄の向きや入る場所は回し方で変わるよ。"},
-{title:"止まった縄で通り道を確かめる",body:"先生や回し手の合図に合わせ、止まった縄をまたぐ・通り抜ける動きを確認しよう。",focus:"入る方向と出る方向を先に決めよう。"},
-{title:"合図に合わせて入る",body:"先生や回し手の合図に合わせ、縄が床に当たった後の動きを見て入ろう。最初は跳ばずに入って出るだけでも大丈夫。",focus:"向きやタイミングが分からないときは、無理に入らず確認しよう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>動<rt>うご</rt></ruby>きを<ruby>見<rt>み</rt></ruby>る",body:"<ruby>縄<rt>なわ</rt></ruby>に<ruby>近<rt>ちか</rt></ruby>づきすぎず、<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>待<rt>ま</rt></ruby>つ<ruby>場所<rt>ばしょ</rt></ruby>から<ruby>回<rt>まわ</rt></ruby>る<ruby>向<rt>む</rt></ruby>きと<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>位置<rt>いち</rt></ruby>を<ruby>観察<rt>かんさつ</rt></ruby>しよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>向<rt>む</rt></ruby>きや<ruby>入<rt>はい</rt></ruby>る<ruby>場所<rt>ばしょ</rt></ruby>は<ruby>回<rt>まわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>で<ruby>変<rt>か</rt></ruby>わるよ。"},
+{title:"<ruby>止<rt>と</rt></ruby>まった<ruby>縄<rt>なわ</rt></ruby>で<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめる",body:"<ruby>先生<rt>せんせい</rt></ruby>や<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせ、<ruby>止<rt>と</rt></ruby>まった<ruby>縄<rt>なわ</rt></ruby>をまたぐ・<ruby>通<rt>とお</rt></ruby>り<ruby>抜<rt>ぬ</rt></ruby>ける<ruby>動<rt>うご</rt></ruby>きを<ruby>確認<rt>かくにん</rt></ruby>しよう。",focus:"<ruby>入<rt>はい</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>と<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>決<rt>き</rt></ruby>めよう。"},
+{title:"<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>入<rt>はい</rt></ruby>る",body:"<ruby>先生<rt>せんせい</rt></ruby>や<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせ、<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たった<ruby>後<rt>あと</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>見<rt>み</rt></ruby>て<ruby>入<rt>はい</rt></ruby>ろう。<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>跳<rt>と</rt></ruby>ばずに<ruby>入<rt>はい</rt></ruby>って<ruby>出<rt>で</rt></ruby>るだけでも<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。",focus:"<ruby>向<rt>む</rt></ruby>きやタイミングが<ruby>分<rt>わ</rt></ruby>からないときは、<ruby>無理<rt>むり</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らず<ruby>確認<rt>かくにん</rt></ruby>しよう。"}
 ],
 stuck:[
-{problem:"入るタイミングが分からない",try:"縄の外から何回か回転を見て、床に当たる音と動きを確かめよう。"},
-{problem:"縄が近づくと怖くなる",try:"止まった縄を使う練習に戻り、先生と一緒に通り道を確認しよう。"}
+{problem:"<ruby>入<rt>はい</rt></ruby>るタイミングが<ruby>分<rt>わ</rt></ruby>からない",try:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>から<ruby>何回<rt>なんかい</rt></ruby>か<ruby>回転<rt>かいてん</rt></ruby>を<ruby>見<rt>み</rt></ruby>て、<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>と<ruby>動<rt>うご</rt></ruby>きを<ruby>確<rt>たし</rt></ruby>かめよう。"},
+{problem:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>づくと<ruby>怖<rt>こわ</rt></ruby>くなる",try:"<ruby>止<rt>と</rt></ruby>まった<ruby>縄<rt>なわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby>う<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>り、<ruby>先生<rt>せんせい</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう。"}
 ],
-check:"回し手と合図を確認し、安全な方向から入って出られる。"
+check:"<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>と<ruby>合図<rt>あいず</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>し、<ruby>安全<rt>あんぜん</rt></ruby>な<ruby>方向<rt>ほうこう</rt></ruby>から<ruby>入<rt>はい</rt></ruby>って<ruby>出<rt>で</rt></ruby>られる。"
 },
 "long-jump":{
-goal:"大縄の中で、縄の回転に合わせて同じ場所で跳ぶ。",
+goal:"<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で、<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>跳<rt>と</rt></ruby>ぶ。",
 steps:[
-{title:"縄なしでリズムジャンプ",body:"その場で小さく連続ジャンプをしよう。着地の位置が前後にずれないようにするよ。",focus:"床の目印から出ないように跳ぼう。"},
-{title:"止まった縄を越える",body:"先生と安全を確かめ、床に置いた縄を軽く越えよう。縄の中央に立つ位置も確認しよう。",focus:"縄を踏まないよう、落ち着いて動こう。"},
-{title:"回る縄に合わせて跳ぶ",body:"先生や回し手の合図に合わせ、縄が床に当たる音を手がかりに1回ずつ跳ぼう。慣れたら少しずつ続けよう。",focus:"前後に移動せず、中央で小さく跳ぼう。"}
+{title:"<ruby>縄<rt>なわ</rt></ruby>なしでリズムジャンプ",body:"その<ruby>場<rt>ば</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>連続<rt>れんぞく</rt></ruby>ジャンプをしよう。<ruby>着地<rt>ちゃくち</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>が<ruby>前後<rt>ぜんご</rt></ruby>にずれないようにするよ。",focus:"<ruby>床<rt>ゆか</rt></ruby>の<ruby>目印<rt>めじるし</rt></ruby>から<ruby>出<rt>で</rt></ruby>ないように<ruby>跳<rt>と</rt></ruby>ぼう。"},
+{title:"<ruby>止<rt>と</rt></ruby>まった<ruby>縄<rt>なわ</rt></ruby>を<ruby>越<rt>こ</rt></ruby>える",body:"<ruby>先生<rt>せんせい</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめ、<ruby>床<rt>ゆか</rt></ruby>に<ruby>置<rt>お</rt></ruby>いた<ruby>縄<rt>なわ</rt></ruby>を<ruby>軽<rt>かる</rt></ruby>く<ruby>越<rt>こ</rt></ruby>えよう。<ruby>縄<rt>なわ</rt></ruby>の<ruby>中央<rt>ちゅうおう</rt></ruby>に<ruby>立<rt>た</rt></ruby>つ<ruby>位置<rt>いち</rt></ruby>も<ruby>確認<rt>かくにん</rt></ruby>しよう。",focus:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>まないよう、<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いて<ruby>動<rt>うご</rt></ruby>こう。"},
+{title:"<ruby>回<rt>まわ</rt></ruby>る<ruby>縄<rt>なわ</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>跳<rt>と</rt></ruby>ぶ",body:"<ruby>先生<rt>せんせい</rt></ruby>や<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせ、<ruby>縄<rt>なわ</rt></ruby>が<ruby>床<rt>ゆか</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>を<ruby>手<rt>て</rt></ruby>がかりに1<ruby>回<rt>かい</rt></ruby>ずつ<ruby>跳<rt>と</rt></ruby>ぼう。<ruby>慣<rt>な</rt></ruby>れたら<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>続<rt>つづ</rt></ruby>けよう。",focus:"<ruby>前後<rt>ぜんご</rt></ruby>に<ruby>移動<rt>いどう</rt></ruby>せず、<ruby>中央<rt>ちゅうおう</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぼう。"}
 ],
 stuck:[
-{problem:"縄に当たるのが怖い",try:"止まった縄を越える練習や、外から回転を見る練習に戻ろう。"},
-{problem:"中央から動いてしまう",try:"地面に立つ位置の目印を置き、その場で小さく跳ぼう。"}
+{problem:"<ruby>縄<rt>なわ</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たるのが<ruby>怖<rt>こわ</rt></ruby>い",try:"<ruby>止<rt>と</rt></ruby>まった<ruby>縄<rt>なわ</rt></ruby>を<ruby>越<rt>こ</rt></ruby>える<ruby>練習<rt>れんしゅう</rt></ruby>や、<ruby>外<rt>そと</rt></ruby>から<ruby>回転<rt>かいてん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る<ruby>練習<rt>れんしゅう</rt></ruby>に<ruby>戻<rt>もど</rt></ruby>ろう。"},
+{problem:"<ruby>中央<rt>ちゅうおう</rt></ruby>から<ruby>動<rt>うご</rt></ruby>いてしまう",try:"<ruby>地面<rt>じめん</rt></ruby>に<ruby>立<rt>た</rt></ruby>つ<ruby>位置<rt>いち</rt></ruby>の<ruby>目印<rt>めじるし</rt></ruby>を<ruby>置<rt>お</rt></ruby>き、その<ruby>場<rt>ば</rt></ruby>で<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>ぼう。"}
 ],
-check:"大縄の中央で、縄の回転に合わせて小さく跳び続けられる。"
+check:"<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>中央<rt>ちゅうおう</rt></ruby>で、<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>小<rt>ちい</rt></ruby>さく<ruby>跳<rt>と</rt></ruby>び<ruby>続<rt>つづ</rt></ruby>けられる。"
 },
 "long-continue":{
-goal:"順番と通り道を確かめ、友達と安全に連続して入る。",
+goal:"<ruby>順番<rt>じゅんばん</rt></ruby>と<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめ、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>連続<rt>れんぞく</rt></ruby>して<ruby>入<rt>はい</rt></ruby>る。",
 steps:[
-{title:"待つ場所と出る方向を決める",body:"入る人の列、跳び終わった人が出る方向、次の人が待つ場所を先生と確認しよう。",focus:"人と人がぶつからない通り道を決めよう。"},
-{title:"縄を止めて順番を練習",body:"縄を止めた状態で、入る人・跳ぶ人・出る人の順番と動きを確かめよう。",focus:"前の人を追い越さず、間隔をあけよう。"},
-{title:"合図で一人ずつ入る",body:"回し手の合図に合わせ、前の人が出る動きを見てから次の人が入ろう。最初は1回跳んで出るところまでで大丈夫。",focus:"慌てず、決めた方向に出よう。"},
-{title:"連続する流れをつくる",body:"一人ずつ入って跳んで出る流れができたら、間隔を保ったまま続けよう。8の字の通り道にする場合も、進む方向を先に確認しよう。",focus:"速さより、全員が安全に動ける流れを大切にしよう。"}
+{title:"<ruby>待<rt>ま</rt></ruby>つ<ruby>場所<rt>ばしょ</rt></ruby>と<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>決<rt>き</rt></ruby>める",body:"<ruby>入<rt>はい</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>の<ruby>列<rt>れつ</rt></ruby>、<ruby>跳<rt>と</rt></ruby>び<ruby>終<rt>お</rt></ruby>わった<ruby>人<rt>ひと</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>、<ruby>次<rt>つぎ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>待<rt>ま</rt></ruby>つ<ruby>場所<rt>ばしょ</rt></ruby>を<ruby>先生<rt>せんせい</rt></ruby>と<ruby>確認<rt>かくにん</rt></ruby>しよう。",focus:"<ruby>人<rt>ひと</rt></ruby>と<ruby>人<rt>ひと</rt></ruby>がぶつからない<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>決<rt>き</rt></ruby>めよう。"},
+{title:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めて<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>",body:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めた<ruby>状態<rt>じょうたい</rt></ruby>で、<ruby>入<rt>はい</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>・<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>・<ruby>出<rt>で</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>と<ruby>動<rt>うご</rt></ruby>きを<ruby>確<rt>たし</rt></ruby>かめよう。",focus:"<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>を<ruby>追<rt>お</rt></ruby>い<ruby>越<rt>こ</rt></ruby>さず、<ruby>間隔<rt>かんかく</rt></ruby>をあけよう。"},
+{title:"<ruby>合図<rt>あいず</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>ずつ<ruby>入<rt>はい</rt></ruby>る",body:"<ruby>回<rt>まわ</rt></ruby>し<ruby>手<rt>て</rt></ruby>の<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせ、<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きを<ruby>見<rt>み</rt></ruby>てから<ruby>次<rt>つぎ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ろう。<ruby>最初<rt>さいしょ</rt></ruby>は1<ruby>回<rt>かい</rt></ruby><ruby>跳<rt>と</rt></ruby>んで<ruby>出<rt>で</rt></ruby>るところまでで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。",focus:"<ruby>慌<rt>あわ</rt></ruby>てず、<ruby>決<rt>き</rt></ruby>めた<ruby>方向<rt>ほうこう</rt></ruby>に<ruby>出<rt>で</rt></ruby>よう。"},
+{title:"<ruby>連続<rt>れんぞく</rt></ruby>する<ruby>流<rt>なが</rt></ruby>れをつくる",body:"<ruby>一人<rt>ひとり</rt></ruby>ずつ<ruby>入<rt>はい</rt></ruby>って<ruby>跳<rt>と</rt></ruby>んで<ruby>出<rt>で</rt></ruby>る<ruby>流<rt>なが</rt></ruby>れができたら、<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>保<rt>たも</rt></ruby>ったまま<ruby>続<rt>つづ</rt></ruby>けよう。8の<ruby>字<rt>じ</rt></ruby>の<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>にする<ruby>場合<rt>ばあい</rt></ruby>も、<ruby>進<rt>すす</rt></ruby>む<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>先<rt>さき</rt></ruby>に<ruby>確認<rt>かくにん</rt></ruby>しよう。",focus:"<ruby>速<rt>はや</rt></ruby>さより、<ruby>全員<rt>ぜんいん</rt></ruby>が<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>動<rt>うご</rt></ruby>ける<ruby>流<rt>なが</rt></ruby>れを<ruby>大切<rt>たいせつ</rt></ruby>にしよう。"}
 ],
 stuck:[
-{problem:"次の人とぶつかりそうになる",try:"入る間隔を広げ、待つ場所と出る方向をもう一度決めよう。"},
-{problem:"順番が分からなくなる",try:"縄を止めて、入る人・跳ぶ人・出る人の動きを一人ずつ確かめよう。"}
+{problem:"<ruby>次<rt>つぎ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>とぶつかりそうになる",try:"<ruby>入<rt>はい</rt></ruby>る<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>広<rt>ひろ</rt></ruby>げ、<ruby>待<rt>ま</rt></ruby>つ<ruby>場所<rt>ばしょ</rt></ruby>と<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>をもう<ruby>一度<rt>いちど</rt></ruby><ruby>決<rt>き</rt></ruby>めよう。"},
+{problem:"<ruby>順番<rt>じゅんばん</rt></ruby>が<ruby>分<rt>わ</rt></ruby>からなくなる",try:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>止<rt>と</rt></ruby>めて、<ruby>入<rt>はい</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>・<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>・<ruby>出<rt>で</rt></ruby>る<ruby>人<rt>ひと</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きを<ruby>一人<rt>ひとり</rt></ruby>ずつ<ruby>確<rt>たし</rt></ruby>かめよう。"}
 ],
-check:"決めた順番と通り道を守り、前の人との間隔を保って入って出られる。"
+check:"<ruby>決<rt>き</rt></ruby>めた<ruby>順番<rt>じゅんばん</rt></ruby>と<ruby>通<rt>とお</rt></ruby>り<ruby>道<rt>みち</rt></ruby>を<ruby>守<rt>まも</rt></ruby>り、<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>との<ruby>間隔<rt>かんかく</rt></ruby>を<ruby>保<rt>たも</rt></ruby>って<ruby>入<rt>はい</rt></ruby>って<ruby>出<rt>で</rt></ruby>られる。"
 }
 };
 
@@ -961,26 +961,26 @@ function renderPracticePath(id){
  const completed=guide.steps.filter((step,i)=>!!done[i]).length;
  const rate=Math.round(completed/guide.steps.length*100);
  return '<section class="practice-path">'
-  +'<div class="path-heading"><div><span class="path-kicker">PRACTICE ROUTE</span><h3>できるようになる練習</h3></div><span class="path-count"><b id="stepDoneCount">'+completed+'</b> / '+guide.steps.length+' ステップ</span></div>'
+  +'<div class="path-heading"><div><span class="path-kicker">れんしゅうルート</span><h3>できるようになる<ruby>練習<rt>れんしゅう</rt></ruby></h3></div><span class="path-count"><b id="stepDoneCount">'+completed+'</b> / '+guide.steps.length+' ステップ</span></div>'
   +'<p class="path-goal">'+guide.goal+'</p>'
   +'<div class="path-progress" role="progressbar" aria-label="練習ステップの達成状況" aria-valuemin="0" aria-valuemax="'+guide.steps.length+'" aria-valuenow="'+completed+'"><i class="path-fill" style="width:'+rate+'%"></i></div>'
-  +'<p class="path-note">順番どおりでなくても大丈夫。できそうなところから始めて、必要なら前のステップに戻ろう。</p>'
+  +'<p class="path-note"><ruby>順番<rt>じゅんばん</rt></ruby>どおりでなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。できそうなところから<ruby>始<rt>はじ</rt></ruby>めて、<ruby>必要<rt>ひつよう</rt></ruby>なら<ruby>前<rt>まえ</rt></ruby>のステップに<ruby>戻<rt>もど</rt></ruby>ろう。</p>'
   +'<div class="practice-steps">'
   +guide.steps.map((step,i)=>{
     const checked=!!done[i];
     return '<article class="practice-step'+(checked?' is-done':'')+'" data-step-card="'+i+'">'
-      +'<div class="step-label">STEP '+(i+1)+'</div>'
+      +'<div class="step-label">ステップ'+(i+1)+'</div>'
       +'<h4>'+step.title+'</h4>'
       +'<p>'+step.body+'</p>'
       +'<div class="step-focus"><b>ポイント</b> '+step.focus+'</div>'
-      +'<button type="button" class="step-toggle" data-step-index="'+i+'" aria-pressed="'+checked+'">'+(checked?'この練習ができた ✓':'この練習ができたらチェック')+'</button>'
+      +'<button type="button" class="step-toggle" data-step-index="'+i+'" aria-pressed="'+checked+'">'+(checked?'この<ruby>練習<rt>れんしゅう</rt></ruby>ができた ✓':'この<ruby>練習<rt>れんしゅう</rt></ruby>ができたらチェック')+'</button>'
       +'</article>';
   }).join("")
   +'</div>'
   +'<div class="trouble-box"><h4>うまくいかないときは</h4>'
   +guide.stuck.map(t=>'<div class="trouble-tip"><b>'+t.problem+'</b><p>'+t.try+'</p></div>').join("")
   +'</div>'
-  +'<div class="master-check"><b>できたか確かめよう</b><p>'+guide.check+'</p></div>'
+  +'<div class="master-check"><b>できたか<ruby>確<rt>たし</rt></ruby>かめよう</b><p>'+guide.check+'</p></div>'
   +'</section>';
 }
 function bindPracticePath(id){
@@ -995,7 +995,7 @@ function bindPracticePath(id){
    save();
    const checked=!!state.stepDone[id][i];
    btn.setAttribute("aria-pressed",String(checked));
-   btn.textContent=checked?"この練習ができた ✓":"この練習ができたらチェック";
+   btn.innerHTML=checked?"この<ruby>練習<rt>れんしゅう</rt></ruby>ができた ✓":"この<ruby>練習<rt>れんしゅう</rt></ruby>ができたらチェック";
    btn.closest(".practice-step").classList.toggle("is-done",checked);
    const count=guide.steps.filter((step,index)=>!!state.stepDone[id][index]).length;
    $("stepDoneCount").textContent=count;
