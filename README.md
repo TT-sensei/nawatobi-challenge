@@ -14,7 +14,7 @@
 - お手本動画へのリンク（出典：茨城県教育委員会「体力アッププロジェクト」縄跳びページ https://kyoiku.pref.ibaraki.jp/gakko/health/physical-education/tairyoku-up/nawatobi/ 。動画は公式ページ・YouTubeへの外部リンクで、ダウンロードや再掲載はしていません）
 - 練習回数、技の「できた！」、練習ステップの達成状況を記録
 - 連続で跳ぶ順番づくり（縄を使って跳ぶ技を選択）
-- ふりがなON/OFF、安全のやくそくの常時表示
+- ふりがなON/OFF、各技の練習ページ内に安全上の注意を表示
 - ナビキャラ（NAVI CHARACTER）のWebP画像をURL参照で表示
 
 ## 学習設計の考え方
