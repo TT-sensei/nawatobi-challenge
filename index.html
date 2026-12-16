@@ -438,6 +438,72 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 @media(max-width:980px){.safety ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.homehint{font-size:11.5px;margin-top:7px}.safety ul{grid-template-columns:1fr 1fr}}
 
+
+/* ── Learning progression system ── */
+.quick-learning{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:12px}
+.quick-panel{background:#fff;border:1px solid #dce8ee;border-radius:17px;padding:14px 16px;box-shadow:0 3px 12px rgba(35,64,77,.035)}
+.quick-title{font-size:15px;font-weight:800;color:#315d72;margin-bottom:4px}
+.quick-panel>p{font-size:12.5px;line-height:1.55;color:#667c89;margin-bottom:9px}
+.quick-links,.trouble-links{display:flex;flex-wrap:wrap;gap:7px}
+.quick-links button,.trouble-links button{
+  font:inherit;font-size:12px;font-weight:700;color:#315d72;background:#f5f9fb;
+  border:1px solid #d6e5eb;border-radius:999px;min-height:36px;padding:6px 11px;cursor:pointer
+}
+.quick-links button:hover,.trouble-links button:hover{background:#edf6f9;border-color:#9fc7d5}
+.practice-path{
+  margin-top:18px;padding:17px;background:#f7fafc;border:1px solid #dce8ee;border-radius:18px
+}
+.path-heading{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.path-kicker{display:block;color:#78909d;font-size:10px;font-weight:800;letter-spacing:.12em;margin-bottom:3px}
+.path-heading h3{font-size:20px;color:#244f65}
+.path-count{font-size:12px;color:#617987;white-space:nowrap}
+.path-count b{font-size:20px;color:#287d98;font-variant-numeric:tabular-nums}
+.path-goal{font-size:14px;font-weight:700;line-height:1.6;color:#3e5f70;margin-top:8px}
+.path-progress{height:8px;border-radius:99px;background:#e4edf1;overflow:hidden;margin-top:10px}
+.path-fill{display:block;height:100%;background:linear-gradient(90deg,#3287a1,#65b597);border-radius:99px;transition:width .2s}
+.path-note{font-size:12px;color:#687e8b;line-height:1.6;margin:8px 0 11px}
+.practice-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.practice-step{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #dce8ee;border-radius:14px;padding:13px;min-width:0}
+.practice-step.is-done{border-color:#a8d5b9;background:#f8fcf9}
+.step-label{font-size:10px;font-weight:800;letter-spacing:.08em;color:#287d98;background:#eaf4f7;border-radius:99px;padding:4px 8px;margin-bottom:7px}
+.practice-step.is-done .step-label{color:#287a4e;background:#e7f5eb}
+.practice-step h4{font-size:14px;line-height:1.45;color:#294e61;margin-bottom:5px}
+.practice-step>p{font-size:12.5px;line-height:1.65;color:#536d7b}
+.step-focus{font-size:11.5px;line-height:1.6;color:#536d7b;background:#f5f9fa;border-radius:9px;padding:7px 9px;margin-top:8px;width:100%}
+.step-focus b{color:#287d98}
+.step-toggle{font:inherit;font-size:11.5px;font-weight:800;color:#287d98;background:#fff;border:1px solid #9fc7d5;border-radius:999px;padding:7px 11px;min-height:36px;margin-top:auto;cursor:pointer}
+.practice-step>p+.step-focus{margin-bottom:9px}
+.practice-step.is-done .step-toggle{color:#26784b;border-color:#90c6a3;background:#edf8f0}
+.trouble-box{margin-top:12px;border-radius:13px;background:#fffaf1;border:1px solid #f0dfbd;padding:12px 14px}
+.trouble-box h4{font-size:14px;color:#8a6527;margin-bottom:7px}
+.trouble-tip{padding:7px 0;border-top:1px dashed #ecdfc7}
+.trouble-tip:first-of-type{border-top:0}
+.trouble-tip b{font-size:12px;color:#64583e}
+.trouble-tip p{font-size:12px;line-height:1.6;color:#675f50;margin-top:2px}
+.master-check{margin-top:10px;border-left:4px solid #60a77d;background:#f1f8f3;padding:10px 13px;border-radius:8px}
+.master-check b{font-size:12px;color:#2b7850}
+.master-check p{font-size:13px;line-height:1.65;color:#456454;margin-top:3px}
+@media(max-width:900px){
+ .quick-learning{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+ .quick-learning{gap:9px;margin-top:9px}
+ .quick-panel{padding:12px}
+ .quick-title{font-size:14px}
+ .quick-panel>p{font-size:11.5px}
+ .quick-links button,.trouble-links button{font-size:11px;min-height:34px;padding:5px 9px}
+ .practice-path{padding:12px;margin-top:13px}
+ .path-heading h3{font-size:17px}
+ .path-count{font-size:11px}
+ .path-count b{font-size:18px}
+ .path-goal{font-size:12.5px}
+ .practice-steps{grid-template-columns:1fr}
+ .practice-step{padding:11px}
+ .practice-step h4{font-size:13px}
+ .practice-step>p{font-size:12px}
+ .trouble-box{padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -475,12 +541,35 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 <h2>れんしゅうの<ruby>入り口<rt>いりぐち</rt></ruby></h2>
 <div class="record">
 <div class="big"><ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>　できた<ruby>項目<rt>こうもく</rt></ruby>　<span id="doneNum">0</span> / <span id="totalNum">18</span> <ruby>項目<rt>こうもく</rt></ruby></div>
-<div class="bar" role="progressbar" aria-label="できた項目" aria-valuemin="0" aria-valuemax="17" aria-valuenow="0"><i id="progFill"></i></div>
+<div class="bar" role="progressbar" aria-label="できた項目" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><i id="progFill"></i></div>
 <div class="msg" id="recordMsg"><ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>った<ruby>項目<rt>こうもく</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しよう。</div>
 </div>
 </div>
 <p class="homehint">★は<ruby>難<rt>むずか</rt></ruby>しさの<ruby>目安<rt>めやす</rt></ruby>だよ。<ruby>学年<rt>がくねん</rt></ruby>や<ruby>決<rt>き</rt></ruby>まった<ruby>順番<rt>じゅんばん</rt></ruby>はないよ。<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った<ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぼう。</p>
 <div class="entrance" id="entrance"></div>
+</div>
+<div class="quick-learning">
+  <section class="quick-panel">
+    <div class="quick-title">はじめての人は、ここから</div>
+    <p>縄の長さ・持ち方・ジャンプのリズムを確かめてから、好きな技を選ぼう。</p>
+    <div class="quick-links">
+      <button type="button" data-skilljump="rope-length">① 縄の長さ</button>
+      <button type="button" data-skilljump="grip">② 持ち方</button>
+      <button type="button" data-skilljump="rhythm">③ リズム・ステップ</button>
+    </div>
+  </section>
+  <section class="quick-panel">
+    <div class="quick-title">うまくいかないときは</div>
+    <p>今の困りごとに近いものを選ぶと、練習のヒントが見つかるよ。</p>
+    <div class="trouble-links">
+      <button type="button" data-skilljump="front">縄が足に引っかかる</button>
+      <button type="button" data-skilljump="rhythm">跳ぶタイミングが合わない</button>
+      <button type="button" data-skilljump="grip">縄を回しにくい</button>
+      <button type="button" data-skilljump="double">二重跳びが難しい</button>
+      <button type="button" data-skilljump="long-enter">大縄に入れない</button>
+      <button type="button" data-skilljump="long-jump">大縄で続けて跳べない</button>
+    </div>
+  </section>
 </div>
 </section>
 
@@ -561,6 +650,248 @@ const SKILLS=[
 {id:"long-jump",cat:"longrope",name:"<ruby>連続<rt>れんぞく</rt></ruby>して<ruby>跳<rt>と</rt></ruby>ぶ",plain:"連続して跳ぶ",lv:2,desc:"<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>で、<ruby>縄<rt>なわ</rt></ruby>の<ruby>回転<rt>かいてん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて<ruby>続<rt>つづ</rt></ruby>けて<ruby>跳<rt>と</rt></ruby>ぶ<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>地面<rt>じめん</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、1<ruby>回転<rt>かいてん</rt></ruby>ごとに1<ruby>回<rt>かい</rt></ruby>、<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>び<ruby>続<rt>つづ</rt></ruby>けよう。",pit:"<ruby>前後<rt>ぜんご</rt></ruby>に<ruby>動<rt>うご</rt></ruby>くと<ruby>縄<rt>なわ</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりやすいよ。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby>しよう。",video:null},
 {id:"long-continue",cat:"longrope",name:"<ruby>連続<rt>れんぞく</rt></ruby>で<ruby>入<rt>はい</rt></ruby>る",plain:"連続で入る",lv:3,desc:"<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>跳<rt>と</rt></ruby>んでいる<ruby>間<rt>あいだ</rt></ruby>に、<ruby>次<rt>つぎ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>跳<rt>と</rt></ruby>る<ruby>動<rt>うご</rt></ruby>きだよ。8の<ruby>字<rt>じ</rt></ruby>のように<ruby>順番<rt>じゅんばん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るときは、<ruby>縄<rt>なわ</rt></ruby>の<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>も<ruby>決<rt>き</rt></ruby>めておこう。",point:"<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>出<rt>で</rt></ruby>る<ruby>場所<rt>ばしょ</rt></ruby>と、<ruby>次<rt>つぎ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>るタイミングを<ruby>確<rt>たし</rt></ruby>かめよう。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>の<ruby>合図<rt>あいず</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせ、<ruby>間<rt>ま</rt></ruby>をあけて<ruby>入<rt>はい</rt></ruby>ろう。",pit:"<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>との<ruby>間隔<rt>かんかく</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>すぎるとぶつかるよ。<ruby>待<rt>ま</rt></ruby>つ<ruby>場所<rt>ばしょ</rt></ruby>と<ruby>出<rt>で</rt></ruby>る<ruby>方向<rt>ほうこう</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>しよう。",video:null}
 ];
+
+const PRACTICE_GUIDES={
+"rope-length":{
+goal:"自分の体に合った長さに調整し、回しやすくする。",
+steps:[
+{title:"縄の真ん中を足で踏む",body:"両足をそろえて縄の真ん中を踏み、左右のグリップを同じ高さに持ち上げよう。",focus:"左右の長さがそろっているかを確かめよう。"},
+{title:"グリップの高さを確かめる",body:"グリップがわきの下あたりに来る長さを目安にしよう。体格や跳び方によって合う長さは少し変わるよ。",focus:"長さの調整は先生に確認してもらおう。"},
+{title:"実際に回して確かめる",body:"前跳びを数回試し、縄が床に当たりすぎないか、足に引っかかりやすくないかを確認しよう。",focus:"一度に大きく変えず、少しずつ調整しよう。"}
+],
+stuck:[
+{problem:"縄が床に強く当たる",try:"長すぎる可能性があるよ。グリップの高さと左右の長さをもう一度確かめよう。"},
+{problem:"頭や足に縄が当たりやすい",try:"短すぎる可能性もあるよ。先生と一緒に長さを確かめよう。"}
+],
+check:"両足で縄の真ん中を踏み、左右のグリップが同じ高さになり、無理なく回せる。"
+},
+"grip":{
+goal:"腕に力を入れすぎず、手首を使って縄を回す。",
+steps:[
+{title:"グリップを軽く持つ",body:"グリップをぎゅっと握りしめず、落とさない程度に軽く持とう。親指を添えて、手の中で安定させよう。",focus:"肩や首に余計な力が入っていないかな。"},
+{title:"手を体の横に置く",body:"肘を軽く曲げ、手を体の横から少し前に置こう。腕を大きく広げすぎないようにするよ。",focus:"手が体から離れすぎない位置を探そう。"},
+{title:"手首で小さく回す",body:"縄を持たずに手首を小さく回し、そのあと縄を持って横で回してみよう。",focus:"肩や腕全体ではなく、手首の動きで回せているかな。"}
+],
+stuck:[
+{problem:"縄が大きく横に広がる",try:"肘を軽く曲げ、手を体の横に戻して小さく回してみよう。"},
+{problem:"肩に力が入る",try:"一度縄を置き、肩をゆっくり回して力を抜いてからやり直そう。"}
+],
+check:"肩の力を抜き、手を体の横に置いて、手首で縄を小さく回せる。"
+},
+"front":{
+goal:"小さなジャンプと縄の回転を合わせ、同じリズムで跳ぶ。",
+steps:[
+{title:"縄なしで小さくジャンプ",body:"足をそろえて、その場で小さく跳ぼう。床の同じ場所に戻り、静かに着地するよ。",focus:"高く跳びすぎず、同じ場所で跳べているかな。"},
+{title:"縄を横で回す",body:"グリップを両手に持ち、縄を体の横で回そう。縄が床に当たる音を聞いてリズムをつかもう。",focus:"腕を大きく振らず、手首で回そう。"},
+{title:"1回ずつ跳ぶ",body:"縄を後ろに準備し、前に回して足元に来るタイミングで1回跳ぼう。1回できたら止まって整えよう。",focus:"縄を回すことと跳ぶことを同時に合わせよう。"},
+{title:"短い連続跳びにする",body:"1回跳びができたら、2回、3回と少しずつつなげよう。できる回数でいったん止めて大丈夫。",focus:"同じ高さ・同じ場所・同じリズムを意識しよう。"}
+],
+stuck:[
+{problem:"縄が足に引っかかる",try:"縄を横で回す練習に戻り、縄が足元に来るタイミングを音で確かめよう。"},
+{problem:"ジャンプが大きくなって疲れる",try:"縄を置いて小さなジャンプに戻ろう。目印の中から出ないように跳ぶといいよ。"}
+],
+check:"同じ場所で小さく跳び、縄の回転に合わせて自分のリズムで続けられる。"
+},
+"back":{
+goal:"後ろから回る縄のリズムを感じ、前跳びと同じように小さく跳ぶ。",
+steps:[
+{title:"縄なしでリズムジャンプ",body:"縄を持たずに、その場で小さく連続ジャンプをしよう。",focus:"同じ場所で、一定のリズムを保とう。"},
+{title:"後ろ回しをゆっくり試す",body:"縄を前に置き、後ろへ回す動きをゆっくり確かめよう。最初は跳ばずに、縄の通り道を感じよう。",focus:"手が後ろへ大きく開かないようにしよう。"},
+{title:"1回ずつ後ろ跳び",body:"縄が頭の後ろを通って足元へ来るタイミングで、小さく1回跳ぼう。できたら止まって、同じ動きを繰り返そう。",focus:"縄が見えにくいので、床に当たる音も手がかりにしよう。"}
+],
+stuck:[
+{problem:"縄が後ろで止まってしまう",try:"跳ばずに後ろ回しだけをゆっくり練習しよう。手の位置を体の横に戻そう。"},
+{problem:"タイミングが分からない",try:"前跳びでリズムを確かめてから、後ろ回しの音を聞いて1回ずつ試そう。"}
+],
+check:"縄の動きと床に当たる音を手がかりに、後ろ跳びを1回ずつ合わせられる。"
+},
+"rhythm":{
+goal:"縄を使わずに、跳ぶタイミングと小さなジャンプのリズムを身に付ける。",
+steps:[
+{title:"両足で小さく跳ぶ",body:"足をそろえて、その場で小さく跳ぼう。床に描いた丸や線の中から出ないようにするよ。",focus:"同じ場所に着地できているかな。"},
+{title:"声に出してリズムをつくる",body:"「タン、タン」と声に出しながら、同じ速さで跳んでみよう。慣れたら少しゆっくり、少し速くしてみよう。",focus:"自分が無理なく続けられる速さを見つけよう。"},
+{title:"手の動きと合わせる",body:"小さくジャンプしながら、手首を回すまねをしよう。ジャンプと手の動きがばらばらにならないようにするよ。",focus:"できる速さで、動きをそろえよう。"}
+],
+stuck:[
+{problem:"跳ぶたびに前へ進んでしまう",try:"床に目印を置き、その場所から出ない小さなジャンプに戻ろう。"},
+{problem:"すぐに疲れてしまう",try:"連続して跳ぶ時間を短くし、休みながら少ない回数で練習しよう。"}
+],
+check:"縄なしで、同じ場所に小さくリズムよく跳び続けられる。"
+},
+"jog":{
+goal:"縄の回転に合わせて、左右の足を交互に動かす。",
+steps:[
+{title:"その場で足踏み",body:"縄を持たずに、その場で右、左と交互に足踏みしよう。",focus:"上半身を大きく揺らさず、リズムよく。"},
+{title:"片足ずつ軽く跳ぶ",body:"足踏みのリズムを残したまま、左右の足で軽く弾むように跳ぼう。",focus:"膝を高く上げすぎないようにしよう。"},
+{title:"縄を回して交互に跳ぶ",body:"縄を前から回し、縄1回転につき足を1回ずつ交互に出そう。まずは短い回数で試そう。",focus:"足を前に大きく出さず、体の真下で動かそう。"}
+],
+stuck:[
+{problem:"足と縄のタイミングがずれる",try:"縄を置いて足踏みと片足ジャンプを練習し、リズムをそろえてから合わせよう。"},
+{problem:"足が前に出すぎる",try:"その場の目印を決め、その範囲で足を交互に動かそう。"}
+],
+check:"縄の回転に合わせて、左右の足を交互に動かせる。"
+},
+"one-foot":{
+goal:"片足で軽く跳ぶ感覚をつかみ、左右それぞれで縄の回転に合わせる。",
+steps:[
+{title:"縄なしで右足・左足",body:"縄を持たずに、右足で2〜3回、左足で2〜3回と軽く跳ぼう。",focus:"左右どちらかに偏らず、両方を試そう。"},
+{title:"縄を横で回しながら片足跳び",body:"縄を体の横で回し、縄のリズムに合わせて片足で跳ぶ動きを確かめよう。",focus:"跳ぶ足を途中で変えるときは、一度止まっても大丈夫。"},
+{title:"縄を通して片足跳び",body:"縄を回しながら、同じ足で1回ずつ跳ぼう。慣れたら反対の足でも行い、短い回数で比べてみよう。",focus:"足首や膝に痛みが出たらすぐに休もう。"}
+],
+stuck:[
+{problem:"片足でバランスが取りにくい",try:"縄を使わず、壁や手すりの近くで安全に片足立ちと小さなジャンプを練習しよう。"},
+{problem:"片方の足だけ難しい",try:"できる側で動きを確かめてから、反対側は回数を少なくして試そう。"}
+],
+check:"右足・左足の両方で、無理のない回数を片足跳びできる。"
+},
+"aya":{
+goal:"腕を開く動きと交差する動きを交互につなげる。",
+steps:[
+{title:"腕の開閉を練習",body:"縄を持たずに、胸の前で腕を交差する・開く動きを繰り返そう。",focus:"腕を交差するとき、手が体の前で重なるようにしよう。"},
+{title:"跳ばずに縄を交差させる",body:"縄を持って、体の横で回す動きから、胸の前で腕を交差させる動きへつなげよう。",focus:"縄が絡まないよう、ゆっくり動かそう。"},
+{title:"開く・交差を交互に跳ぶ",body:"前跳びを1回、交差跳びを1回というように、開く・交差の順で跳ぼう。",focus:"「開く、交差」のリズムを声に出してみよう。"}
+],
+stuck:[
+{problem:"交差した縄が小さくなる",try:"縄を使わずに腕を交差する位置を確かめ、手が体から離れすぎないようにしよう。"},
+{problem:"開く・交差の順番が分からなくなる",try:"まずは跳ばずに、腕の開閉だけをゆっくり交互に行おう。"}
+],
+check:"腕を開く動きと交差する動きを交互につなぎ、縄を通して跳べる。"
+},
+"cross":{
+goal:"腕を交差した形を保ち、縄が通る輪をつくって跳ぶ。",
+steps:[
+{title:"交差する形をつくる",body:"縄を持たず、胸の前で腕を交差させよう。手の高さと位置を確かめよう。",focus:"腕を無理に引っ張らず、楽に保てる位置にしよう。"},
+{title:"交差したまま縄を回す",body:"縄を持って、まずは跳ばずに交差した腕で縄を回してみよう。",focus:"縄が体の前を通る輪の形を確かめよう。"},
+{title:"交差したまま1回跳ぶ",body:"縄を後ろから回し、交差した形を保って1回跳ぼう。できたら少しずつ回数を増やそう。",focus:"手の位置が高くなりすぎないようにしよう。"}
+],
+stuck:[
+{problem:"縄が足に引っかかる",try:"交差したときの縄の輪が小さくなっているかもしれないよ。縄を使わず腕の位置を確認しよう。"},
+{problem:"腕に力が入りすぎる",try:"交差を深くしすぎず、無理のない位置で縄を回そう。"}
+],
+check:"腕を交差した形を保ち、縄を通して1回以上跳べる。"
+},
+"side":{
+goal:"体の横で縄を振る動きから、縄を通して跳ぶ動きへつなげる。",
+steps:[
+{title:"体の横で縄を振る",body:"縄を両手で持ち、体の横で左右に振ろう。跳ばずに縄の動きを確かめるよ。",focus:"周りに人がいない広い場所で行おう。"},
+{title:"縄を横から前へ送る",body:"体の横で振った縄を、頭の上を通して前へ送る動きをゆっくり練習しよう。",focus:"縄の通り道を目で追い、急がずに行おう。"},
+{title:"横振りから跳ぶ",body:"側振りをしてから縄を前へ送り、足元に来るタイミングで軽く跳ぼう。",focus:"振る動きと跳ぶ動きを分けてから合わせよう。"}
+],
+stuck:[
+{problem:"縄が体に当たりそうになる",try:"縄を短く振り回さず、体の横で小さく動かす練習に戻ろう。"},
+{problem:"横振りから跳ぶタイミングが合わない",try:"跳ばずに、横振りから前へ送る動きだけをゆっくり繰り返そう。"}
+],
+check:"側振りから縄を前へ送り、タイミングを合わせて跳べる。"
+},
+"double":{
+goal:"ジャンプの高さと手首の速い回転を合わせ、二重跳びを1回成功させる。",
+steps:[
+{title:"縄なしで少し高く跳ぶ",body:"縄を持たずに、両足で軽く弾み、同じ場所に着地しよう。高く跳びすぎず、着地を安定させるよ。",focus:"膝を固めず、静かに着地しよう。"},
+{title:"手首を速く回す",body:"縄を横で回し、手首を使って速く回す感覚をつかもう。腕全体を大きく振らないようにするよ。",focus:"肩の力を抜き、小さく速く回そう。"},
+{title:"1回のジャンプで2回回す",body:"1回のジャンプの間に縄を2回通すことを目指そう。まずは1回成功したら十分。",focus:"跳ぶ動きと縄の回転を合わせることを意識しよう。"},
+{title:"二重跳びの後につなぐ",body:"二重跳びが1回できたら、前跳びを1回はさんで整えよう。安定してきたら、連続にも挑戦できるよ。",focus:"連続回数を急いで増やさず、1回の動きを丁寧にしよう。"}
+],
+stuck:[
+{problem:"縄が2回転する前に着地する",try:"縄を持たずにジャンプする練習と、横で速く回す練習を別々に行ってから合わせよう。"},
+{problem:"縄が頭や足に当たる",try:"縄の長さと手の位置を確認し、まずは横回しで回転の速さを確かめよう。"},
+{problem:"連続しようとすると崩れる",try:"二重跳び1回の後に前跳びを入れ、姿勢とリズムを整える練習に戻ろう。"}
+],
+check:"高く跳びすぎず、1回のジャンプ中に縄を2回回せる。"
+},
+"aya-double":{
+goal:"二重跳びの回転に、腕を交差させる動きを加える。",
+steps:[
+{title:"二重跳びの基本を確かめる",body:"まず二重跳びを1回、安定してできるか確かめよう。まだ難しいときは二重跳びの練習に戻ろう。",focus:"基本の二重跳びが先。無理に先へ進まなくていいよ。"},
+{title:"あや跳びの腕の動きを確認",body:"縄を持たずに、ジャンプと腕の開閉・交差を合わせる動きをゆっくり確かめよう。",focus:"腕を交差する位置を体の前で確認しよう。"},
+{title:"あや二重跳びを1回試す",body:"二重跳びの回転の中に交差する動きを入れてみよう。うまくいかないときは、腕の動きと縄の回転を分けて練習しよう。",focus:"成功回数より、正しい動きで試せたことを大切にしよう。"}
+],
+stuck:[
+{problem:"二重跳び自体が安定しない",try:"あや二重跳びではなく、二重跳びの練習に戻ろう。"},
+{problem:"交差した縄が引っかかる",try:"縄なしで腕の開閉と交差を確認してから、縄を使ってゆっくり試そう。"}
+],
+check:"二重跳びの回転に腕の交差を加え、無理のない形で1回試せる。"
+},
+"cross-double":{
+goal:"腕を交差したまま、二重跳びの回転を合わせる。",
+steps:[
+{title:"交差跳びを確かめる",body:"まず交差跳びが1回できるか確認しよう。交差した腕で縄を通す感覚をつかむよ。",focus:"交差跳びが難しいときは、先にそちらを練習しよう。"},
+{title:"二重跳びの回転を確認",body:"縄を横で速く回し、手首を使う感覚を確かめよう。",focus:"腕全体を振らず、手首を使おう。"},
+{title:"交差二重跳びを1回試す",body:"交差した腕の形を保ち、1回のジャンプで縄を2回回すことに挑戦しよう。",focus:"無理に連続させず、1回ずつ確かめよう。"}
+],
+stuck:[
+{problem:"交差跳びが安定しない",try:"交差跳びの腕の位置を先に確認しよう。"},
+{problem:"縄が2回転しない",try:"二重跳びの横回し練習に戻り、回転の速さを確かめよう。"}
+],
+check:"交差した腕の形を保ち、二重跳びの回転を1回試せる。"
+},
+"triple":{
+goal:"二重跳びの動きを土台に、縄を3回回す発展技に挑戦する。",
+steps:[
+{title:"二重跳びを安定させる",body:"二重跳びを落ち着いて跳べるか確認しよう。基本が不安定なときは、三重跳びに進まず二重跳びを練習しよう。",focus:"二重跳びを安定させることが先だよ。"},
+{title:"縄の回転を分けて練習",body:"縄を体の横で回し、手首を使って速く回す感覚を確かめよう。",focus:"腕や肩を無理に振り回さないようにしよう。"},
+{title:"先生と相談して挑戦",body:"十分な準備ができたら、先生に動きを見てもらいながら、無理のない範囲で1回だけ挑戦しよう。",focus:"何度も続けて挑戦しなくて大丈夫。痛みや違和感があれば中止しよう。"}
+],
+stuck:[
+{problem:"二重跳びがまだ安定しない",try:"三重跳びはお休みして、二重跳びの練習を続けよう。"},
+{problem:"着地で足首に負担を感じる",try:"すぐに練習をやめて休もう。痛みが続くときは先生や保護者に伝えよう。"}
+],
+check:"二重跳びが安定していることを確かめ、先生と相談しながら安全に挑戦できる。"
+},
+"long-turn":{
+goal:"2人の回し手が同じリズムで、安定して縄を回す。",
+steps:[
+{title:"立つ位置と持ち方を決める",body:"2人で縄の両端を持ち、引っ張りすぎず、周りの人と十分な間隔を取ろう。",focus:"縄の長さと立つ位置を先生と確認しよう。"},
+{title:"ゆっくり同じ向きに回す",body:"2人で声をかけ、同じ速さでゆっくり回そう。最初は跳ぶ人を入れずに練習するよ。",focus:"片方だけ速くならないようにしよう。"},
+{title:"床に当たる音をそろえる",body:"縄が床に当たる音が同じリズムになるように回し続けよう。",focus:"音と縄の高さを見ながら、安定した速さを保とう。"}
+],
+stuck:[
+{problem:"左右の回転がずれる",try:"いったん止めて、声を出してからゆっくり回し始めよう。"},
+{problem:"縄が高く上がりすぎる",try:"縄の弧を低く保ち、床に当たる位置をそろえよう。"}
+],
+check:"2人で声をかけ合い、同じリズムで縄を回し続けられる。"
+},
+"long-enter":{
+goal:"回る縄の動きを見て、安全に入るタイミングをつかむ。",
+steps:[
+{title:"縄の外から動きを見る",body:"縄に近づきすぎず、安全な待つ場所から回る向きと床に当たる位置を観察しよう。",focus:"縄の向きや入る場所は回し方で変わるよ。"},
+{title:"止まった縄で通り道を確かめる",body:"先生や回し手の合図に合わせ、止まった縄をまたぐ・通り抜ける動きを確認しよう。",focus:"入る方向と出る方向を先に決めよう。"},
+{title:"合図に合わせて入る",body:"先生や回し手の合図に合わせ、縄が床に当たった後の動きを見て入ろう。最初は跳ばずに入って出るだけでも大丈夫。",focus:"向きやタイミングが分からないときは、無理に入らず確認しよう。"}
+],
+stuck:[
+{problem:"入るタイミングが分からない",try:"縄の外から何回か回転を見て、床に当たる音と動きを確かめよう。"},
+{problem:"縄が近づくと怖くなる",try:"止まった縄を使う練習に戻り、先生と一緒に通り道を確認しよう。"}
+],
+check:"回し手と合図を確認し、安全な方向から入って出られる。"
+},
+"long-jump":{
+goal:"大縄の中で、縄の回転に合わせて同じ場所で跳ぶ。",
+steps:[
+{title:"縄なしでリズムジャンプ",body:"その場で小さく連続ジャンプをしよう。着地の位置が前後にずれないようにするよ。",focus:"床の目印から出ないように跳ぼう。"},
+{title:"止まった縄を越える",body:"先生と安全を確かめ、床に置いた縄を軽く越えよう。縄の中央に立つ位置も確認しよう。",focus:"縄を踏まないよう、落ち着いて動こう。"},
+{title:"回る縄に合わせて跳ぶ",body:"先生や回し手の合図に合わせ、縄が床に当たる音を手がかりに1回ずつ跳ぼう。慣れたら少しずつ続けよう。",focus:"前後に移動せず、中央で小さく跳ぼう。"}
+],
+stuck:[
+{problem:"縄に当たるのが怖い",try:"止まった縄を越える練習や、外から回転を見る練習に戻ろう。"},
+{problem:"中央から動いてしまう",try:"地面に立つ位置の目印を置き、その場で小さく跳ぼう。"}
+],
+check:"大縄の中央で、縄の回転に合わせて小さく跳び続けられる。"
+},
+"long-continue":{
+goal:"順番と通り道を確かめ、友達と安全に連続して入る。",
+steps:[
+{title:"待つ場所と出る方向を決める",body:"入る人の列、跳び終わった人が出る方向、次の人が待つ場所を先生と確認しよう。",focus:"人と人がぶつからない通り道を決めよう。"},
+{title:"縄を止めて順番を練習",body:"縄を止めた状態で、入る人・跳ぶ人・出る人の順番と動きを確かめよう。",focus:"前の人を追い越さず、間隔をあけよう。"},
+{title:"合図で一人ずつ入る",body:"回し手の合図に合わせ、前の人が出る動きを見てから次の人が入ろう。最初は1回跳んで出るところまでで大丈夫。",focus:"慌てず、決めた方向に出よう。"},
+{title:"連続する流れをつくる",body:"一人ずつ入って跳んで出る流れができたら、間隔を保ったまま続けよう。8の字の通り道にする場合も、進む方向を先に確認しよう。",focus:"速さより、全員が安全に動ける流れを大切にしよう。"}
+],
+stuck:[
+{problem:"次の人とぶつかりそうになる",try:"入る間隔を広げ、待つ場所と出る方向をもう一度決めよう。"},
+{problem:"順番が分からなくなる",try:"縄を止めて、入る人・跳ぶ人・出る人の動きを一人ずつ確かめよう。"}
+],
+check:"決めた順番と通り道を守り、前の人との間隔を保って入って出られる。"
+}
+};
+
 const NAVI={
 basic:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/nami/expressions/07-encouraging.webp",name:"ナミ",line:"あせらなくて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。リズムを<ruby>感<rt>かん</rt></ruby>じながら<ruby>跳<rt>と</rt></ruby>んでみよう！"},
 various:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/sora/expressions/02-happy.webp",name:"ソラ",line:"<ruby>新<rt>あたら</rt></ruby>しい<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>、<ruby>楽<rt>たの</rt></ruby>しいよ！　まず1<ruby>回<rt>かい</rt></ruby>できたらすごい！"},
@@ -568,7 +899,7 @@ double:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/t
 longrope:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/riku/expressions/07-encouraging.webp",name:"リク",line:"みんなで<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。それがいちばんのコツだよ！"}
 };
 const KEY="nawatobi-challenge-proto-v1";
-let state={done:{},counts:{},routine:[],furi:true};
+let state={done:{},counts:{},routine:[],stepDone:{},furi:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=Object.assign(state,s);}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -576,6 +907,7 @@ const skillById=id=>SKILLS.find(s=>s.id===id);
 const catById=id=>CATS.find(c=>c.id===id);
 function routineOk(id){const s=skillById(id);return !!s&&s.cat!=="longrope"&&id!=="rope-length"&&id!=="grip"&&id!=="rhythm";}
 if(!Array.isArray(state.routine))state.routine=[];
+if(!state.stepDone||typeof state.stepDone!=="object"||Array.isArray(state.stepDone))state.stepDone={};
 state.routine=state.routine.filter(routineOk);
 let curCat=null,curSkill=null;
 function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");}
@@ -619,6 +951,59 @@ function openCat(id){
  show("cat");
 }
 function toggleDone(id){state.done[id]=!state.done[id];if(!state.done[id])delete state.done[id];save();}
+
+function renderPracticePath(id){
+ const guide=PRACTICE_GUIDES[id];
+ if(!guide)return "";
+ const done=Array.isArray(state.stepDone[id])?state.stepDone[id]:[];
+ const completed=guide.steps.filter((step,i)=>!!done[i]).length;
+ const rate=Math.round(completed/guide.steps.length*100);
+ return '<section class="practice-path">'
+  +'<div class="path-heading"><div><span class="path-kicker">PRACTICE ROUTE</span><h3>できるようになる練習</h3></div><span class="path-count"><b id="stepDoneCount">'+completed+'</b> / '+guide.steps.length+' ステップ</span></div>'
+  +'<p class="path-goal">'+guide.goal+'</p>'
+  +'<div class="path-progress" role="progressbar" aria-label="練習ステップの達成状況" aria-valuemin="0" aria-valuemax="'+guide.steps.length+'" aria-valuenow="'+completed+'"><i class="path-fill" style="width:'+rate+'%"></i></div>'
+  +'<p class="path-note">順番どおりでなくても大丈夫。できそうなところから始めて、必要なら前のステップに戻ろう。</p>'
+  +'<div class="practice-steps">'
+  +guide.steps.map((step,i)=>{
+    const checked=!!done[i];
+    return '<article class="practice-step'+(checked?' is-done':'')+'" data-step-card="'+i+'">'
+      +'<div class="step-label">STEP '+(i+1)+'</div>'
+      +'<h4>'+step.title+'</h4>'
+      +'<p>'+step.body+'</p>'
+      +'<div class="step-focus"><b>ポイント</b> '+step.focus+'</div>'
+      +'<button type="button" class="step-toggle" data-step-index="'+i+'" aria-pressed="'+checked+'">'+(checked?'この練習ができた ✓':'この練習ができたらチェック')+'</button>'
+      +'</article>';
+  }).join("")
+  +'</div>'
+  +'<div class="trouble-box"><h4>うまくいかないときは</h4>'
+  +guide.stuck.map(t=>'<div class="trouble-tip"><b>'+t.problem+'</b><p>'+t.try+'</p></div>').join("")
+  +'</div>'
+  +'<div class="master-check"><b>できたか確かめよう</b><p>'+guide.check+'</p></div>'
+  +'</section>';
+}
+function bindPracticePath(id){
+ const guide=PRACTICE_GUIDES[id];
+ const path=$("detailCard").querySelector(".practice-path");
+ if(!guide||!path)return;
+ path.querySelectorAll(".step-toggle").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   const i=Number(btn.dataset.stepIndex);
+   if(!Array.isArray(state.stepDone[id]))state.stepDone[id]=[];
+   state.stepDone[id][i]=!state.stepDone[id][i];
+   save();
+   const checked=!!state.stepDone[id][i];
+   btn.setAttribute("aria-pressed",String(checked));
+   btn.textContent=checked?"この練習ができた ✓":"この練習ができたらチェック";
+   btn.closest(".practice-step").classList.toggle("is-done",checked);
+   const count=guide.steps.filter((step,index)=>!!state.stepDone[id][index]).length;
+   $("stepDoneCount").textContent=count;
+   const progress=path.querySelector(".path-progress");
+   progress.setAttribute("aria-valuenow",count);
+   path.querySelector(".path-fill").style.width=(count/guide.steps.length*100)+"%";
+  });
+ });
+}
+
 function openDetail(id){
  curSkill=id;const s=skillById(id);const c=catById(s.cat);
  $("detailCat").innerHTML=c.title;
@@ -626,6 +1011,7 @@ function openDetail(id){
  d.innerHTML='<div class="dscroll"><div><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span></div>'
  +'<div class="ds">'+s.desc+'</div>'
  +'<div class="cols"><div class="box point"><h3>◎ できるポイント</h3>'+s.point+'</div><div class="box pit"><h3>△ つまずきやすいポイント</h3>'+s.pit+'</div></div>'
+ +renderPracticePath(id)
  +'<div class="navi-tip"><img src="'+NAVI[s.cat].img+'" alt="'+NAVI[s.cat].name+'" onerror="this.style.display=\'none\'"><div class="bubble">'+NAVI[s.cat].name+'「'+NAVI[s.cat].line+'」</div></div>'
  +'<div class="safenote"><b>⚠ <ruby>安全<rt>あんぜん</rt></ruby>のために</b>　<ruby>痛<rt>いた</rt></ruby>みや<ruby>疲<rt>つか</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じたら<ruby>休<rt>やす</rt></ruby>もう。まわりの<ruby>人<rt>ひと</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>をあけよう。<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>は、<ruby>基本<rt>きほん</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きが<ruby>安定<rt>あんてい</rt></ruby>してから<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。'+(s.cat==="longrope"?"<ruby>大縄<rt>おおなわ</rt></ruby>は、<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>と<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。":"")+'</div></div>'
  +'<div class="dactions">'
@@ -636,6 +1022,7 @@ function openDetail(id){
  $("cntPlus").addEventListener("click",()=>{state.counts[id]=(state.counts[id]||0)+1;save();$("cntNum").textContent=state.counts[id];});
  $("cntMinus").addEventListener("click",()=>{state.counts[id]=Math.max(0,(state.counts[id]||0)-1);save();$("cntNum").textContent=state.counts[id];});
  $("detailDone").addEventListener("click",()=>{toggleDone(id);openDetail(id);renderRecord();renderEntrance();});
+ bindPracticePath(id);
  show("detail");
 }
 function renderBuilder(){
@@ -670,6 +1057,7 @@ $("seqReset").addEventListener("click",()=>{
  if(!resetArm){resetArm=true;$("seqReset").innerHTML="ほんとうに<ruby>消<rt>け</rt></ruby>す？　もう<ruby>一度<rt>いちど</rt></ruby><ruby>押<rt>お</rt></ruby>して";clearTimeout(resetTimer);resetTimer=setTimeout(disarmReset,4000);return;}
  disarmReset();state.routine=[];save();renderBuilder();renderEntrance();
 });
+document.querySelectorAll("[data-skilljump]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.skilljump)));
 $("homeBtn").addEventListener("click",()=>{renderRecord();renderEntrance();show("top");});
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{renderRecord();renderEntrance();show(b.dataset.go);}));
 $("detailBack").addEventListener("click",()=>{if(curCat)openCat(curCat);else show("top");});
