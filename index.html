@@ -26,8 +26,10 @@ h1 .hl{color:var(--accent)}
 .safety ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2px 22px;list-style:none}
 .safety li{padding:3px 0;border-bottom:1px dashed #f0dfae;line-height:1.45}
 .safety li::before{content:"✓ ";color:var(--ok);font-weight:800}
-main{flex:1;min-height:0;margin-top:12px}
-.homepanel{background:#fff;border-radius:18px;padding:14px 18px 16px;box-shadow:0 2px 10px rgba(35,64,77,.06)}
+main{flex:1;min-height:0;margin-top:12px;display:flex;flex-direction:column}
+header,.safety,footer,.vhead,.navi-tip{flex:none}
+.homepanel{flex:none;background:#fff;border-radius:18px;padding:14px 18px 16px;box-shadow:0 2px 10px rgba(35,64,77,.06)}
+#view-top{overflow-y:auto;padding-bottom:4px}
 .homehead{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .homehead h2{font-size:21px;color:#17708c}
 .view{display:none}
@@ -126,7 +128,7 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 @media (orientation:landscape) and (min-height:560px){
  body{overflow:hidden}
  .wrap{height:100dvh}
- .view{height:100%}
+ .view{flex:1;min-height:0}
 }
 @media (max-height:860px) and (orientation:landscape){
  .hero{height:52px;width:180px}
