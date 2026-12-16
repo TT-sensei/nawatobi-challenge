@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>なわとびチャレンジ｜TT-sensei</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M12 22 Q50 96 88 22' fill='none' stroke='%230e9bb5' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='34' r='11' fill='%23ffd166'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#23404d;--sub:#5b7a86;--accent:#0e9bb5;--accent2:#ff8a3d;--bg:#e8f7f5;--card:#fff;--line:#cfe8e4;--ok:#2fa84f}
@@ -46,7 +47,7 @@ main{flex:1;min-height:0;margin-top:12px}
 .vhead h2{font-size:30px}
 .vhead .note{color:var(--sub);font-size:15px}
 .backbtn{font:inherit;font-size:17px;font-weight:700;padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:#fff;cursor:pointer;min-height:50px}
-.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0;align-content:start}
+.grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;min-height:0;align-content:start;overflow-y:auto;padding-bottom:4px}
 .grid.four{grid-template-columns:repeat(4,1fr)}
 .scard{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;min-height:170px}
 .scard:hover{border-color:var(--accent)}
@@ -62,17 +63,19 @@ button:active{transform:scale(.98)}
 .navi-tip .bubble{font-size:17px;font-weight:700;line-height:1.55}
 .safenote{margin-top:14px;background:#fff8e6;border:2px solid #ffd166;border-radius:16px;padding:10px 16px;font-size:15px;line-height:1.7}
 .safenote b{color:#9a6a00}
-.criterion{font-size:15px;color:var(--sub);font-weight:700}
-.donewrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.criterion{font-size:14px;color:var(--sub);font-weight:700;max-width:250px;text-align:right;line-height:1.5;min-width:0}
+.donewrap{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0;justify-content:flex-end}
 .scard .nm{font-size:26px;font-weight:800}
 .scard .lv{color:var(--accent2);font-size:16px;letter-spacing:.15em}
 .scard .ds{font-size:15px;color:var(--sub);line-height:1.55;flex:1}
-.scard .row{display:flex;align-items:center;gap:8px}
+.scard .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sttag,.donebtn,.count,.vtag{white-space:nowrap}
 .donebtn{font:inherit;font-size:16px;font-weight:800;padding:9px 16px;border-radius:999px;border:2px solid var(--ok);background:#fff;color:var(--ok);cursor:pointer;min-height:46px}
 .donebtn.done{background:var(--ok);color:#fff}
 .count{font-size:14px;color:var(--sub);font-weight:700}
 .vtag{margin-left:auto;font-size:13px;font-weight:700;color:#c0392b;background:#fdecea;border-radius:999px;padding:4px 10px}
-.detail{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:22px 26px;flex:1;display:flex;flex-direction:column;min-height:0}
+.detail{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:0;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.dscroll{flex:1;min-height:0;overflow-y:auto;padding:22px 26px 14px}
 .detail .nm{font-size:40px;font-weight:800}
 .detail .lv{color:var(--accent2);font-size:19px;letter-spacing:.15em;margin-left:12px}
 .detail .ds{font-size:19px;line-height:1.65;margin-top:8px}
@@ -81,12 +84,12 @@ button:active{transform:scale(.98)}
 .box h3{font-size:18px;margin-bottom:4px}
 .box.point{background:#e9f9ee;border:2px solid #b5e6c3}
 .box.pit{background:#fff4e5;border:2px solid #ffd9a8}
-.dactions{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.videobtn{font-size:19px;font-weight:800;color:#fff;background:#e62117;border-radius:999px;padding:14px 26px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:56px}
-.novideo{font-size:15px;color:var(--sub)}
-.practice{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:17px;font-weight:700}
-.pbtn{font:inherit;font-size:22px;font-weight:800;width:52px;height:52px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
-.bigdone{font:inherit;font-size:20px;font-weight:800;padding:14px 28px;border-radius:999px;border:3px solid var(--ok);background:#fff;color:var(--ok);cursor:pointer;min-height:58px}
+.dactions{flex:none;padding:12px 26px 16px;border-top:2px solid var(--line);background:#fff;display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.videobtn{white-space:nowrap;flex:none;font-size:19px;font-weight:800;color:#fff;background:#e62117;border-radius:999px;padding:14px 26px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:56px}
+.novideo{font-size:15px;color:var(--sub);min-width:0}
+.practice{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:16px;font-weight:700;white-space:nowrap}
+.pbtn{font:inherit;font-size:22px;font-weight:800;width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.bigdone{white-space:nowrap;flex:none;font:inherit;font-size:20px;font-weight:800;padding:14px 28px;border-radius:999px;border:3px solid var(--ok);background:#fff;color:var(--ok);cursor:pointer;min-height:58px}
 .bigdone.done{background:var(--ok);color:#fff}
 .builder{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:14px;min-height:0}
 .panel{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;min-height:0}
@@ -106,7 +109,9 @@ button:active{transform:scale(.98)}
 .srccard{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:18px 20px}
 .srccard .t{font-size:21px;font-weight:800;margin-bottom:4px}
 .srccard .d{font-size:15px;color:var(--sub);line-height:1.6;margin-bottom:10px}
-.srclink{display:inline-block;font-size:16px;font-weight:800;color:var(--accent);text-decoration:none;border:2px solid var(--accent);border-radius:999px;padding:9px 18px;min-height:46px}
+.srclink{display:inline-block;font:inherit;font-size:16px;font-weight:800;color:var(--accent);background:#fff;text-decoration:none;border:2px solid var(--accent);border-radius:999px;padding:9px 18px;min-height:46px;cursor:pointer}
+.srccard .links{display:flex;gap:8px;flex-wrap:wrap}
+#view-src{overflow-y:auto;padding-bottom:4px}
 footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 @media (max-width:900px){.entrance{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.grid,.grid.four{grid-template-columns:1fr 1fr}h1{font-size:26px}.safety ul{gap:10px}}
 
@@ -125,6 +130,20 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
  .ecard{padding:12px 16px}
  .ecard .icon{width:54px;height:54px}
  .ecard .t{font-size:22px}
+ .dscroll{padding:14px 22px 10px}
+ .detail .nm{font-size:32px}
+ .detail .ds{font-size:17px;line-height:1.55;margin-top:4px}
+ .cols{margin-top:10px;gap:10px}
+ .box{padding:10px 14px;font-size:16px;line-height:1.55}
+ .navi-tip{margin-top:10px;padding:6px 14px 6px 6px}
+ .navi-tip img{width:48px;height:48px}
+ .safenote{margin-top:10px;padding:8px 14px;font-size:14px;line-height:1.6}
+ .dactions{padding:10px 22px 12px}
+ .scard{padding:12px;min-height:0}
+ .scard .nm{font-size:22px}
+ .scard .ds{font-size:14px}
+ .vhead{margin-bottom:8px}
+ .backbtn{min-height:46px;padding:8px 16px}
 }
 @media (orientation:portrait){
  .wrap{height:auto}
@@ -135,7 +154,10 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
  .grid,.grid.four{grid-template-columns:1fr 1fr;flex:none}
  .cols{grid-template-columns:1fr}
  .detail{flex:none}
- .dactions{margin-top:16px}
+ .dscroll{overflow:visible}
+ .dactions{margin-top:0;flex-wrap:wrap}
+ .donewrap{flex:none;justify-content:flex-start}
+ .criterion{text-align:left}
  .practice{margin-left:0}
  .builder{grid-template-columns:1fr;flex:none}
  .palette,.seq{overflow:visible}
@@ -157,12 +179,21 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
  .ecard{min-height:0}
  .grid,.grid.four{grid-template-columns:1fr}
  .srcgrid{grid-template-columns:1fr}
- .detail{padding:18px}
+ .dscroll{padding:18px 18px 12px}
+ .dactions{padding:12px 18px 16px}
  .detail .nm{font-size:32px}
  .record .big{font-size:20px;white-space:normal}
  .record .big span{font-size:26px}
  .vhead h2{font-size:24px}
  .navi-tip img{width:54px;height:54px}
+}
+@media (max-width:1100px) and (orientation:landscape){
+ header{gap:10px}
+ .hero{width:210px;height:62px}
+ h1{font-size:27px}
+ .sub{font-size:13px}
+ .safety{font-size:13.5px;padding:6px 12px}
+ .safety ul{gap:12px}
 }
 @media (max-width:900px) and (orientation:landscape){
  .entrance{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
@@ -180,7 +211,7 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 <h1>なわとび<span class="hl">チャレンジ</span></h1>
 <div class="sub"><ruby>体育<rt>たいいく</rt></ruby>・なわとび｜<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った<ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んで、お<ruby>手本<rt>てほん</rt></ruby><ruby>動画<rt>どうが</rt></ruby>でポイントをつかもう</div>
 </div>
-<img class="hero" src="https://tt-sensei.github.io/navi-character-/assets/groups/daily/trio-daily-schoolyard-sora-saku-nami.png" alt="校庭でなわとびをするナビキャラたち" onerror="this.style.display='none'">
+<img class="hero" src="https://tt-sensei.github.io/navi-character-/assets/web/groups/daily/trio-daily-schoolyard-sora-saku-nami.webp" alt="校庭でなわとびをするナビキャラたち" onerror="this.style.display='none'">
 <div class="hbtns">
 <button class="hbtn on" id="furiBtn" type="button">ふりがな ON</button>
 <button class="hbtn" id="homeBtn" type="button">🏠 トップ</button>
@@ -231,7 +262,7 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 <h2><ruby>連続<rt>れんぞく</rt></ruby>わざづくり</h2>
 <div class="note"><ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んで、<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べよう。<ruby>順番<rt>じゅんばん</rt></ruby>はこの<ruby>端末<rt>たんまつ</rt></ruby>に<ruby>残<rt>のこ</rt></ruby>るよ。</div>
 </div>
-<div class="navi-tip" style="margin:0 0 12px"><img src="https://tt-sensei.github.io/navi-character-/assets/characters/kai/expressions/04-idea.png" alt="カイ" onerror="this.style.display='none'"><div class="bubble">カイ「どんな<ruby>順番<rt>じゅんばん</rt></ruby>にすると<ruby>跳<rt>と</rt></ruby>びやすいかな？　ためしてみよう！」</div></div>
+<div class="navi-tip" style="margin:0 0 12px"><img src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/04-idea.webp" alt="カイ" onerror="this.style.display='none'"><div class="bubble">カイ「どんな<ruby>順番<rt>じゅんばん</rt></ruby>にすると<ruby>跳<rt>と</rt></ruby>びやすいかな？　ためしてみよう！」</div></div>
 <div class="builder">
 <div class="panel"><h3>① <ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</h3><div class="palette" id="palette"></div></div>
 <div class="panel"><h3>② <ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby></h3>
@@ -250,21 +281,21 @@ footer{margin-top:10px;font-size:12.5px;color:var(--sub);text-align:center}
 <div class="srcgrid">
 <div class="srccard"><div class="t"><ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>「<ruby>体力<rt>たいりょく</rt></ruby>アッププロジェクト」<ruby>縄跳<rt>なわと</rt></ruby>び</div><div class="d"><ruby>技<rt>わざ</rt></ruby>ごとのお<ruby>手本<rt>てほん</rt></ruby><ruby>動画<rt>どうが</rt></ruby>がまとまっている<ruby>公式<rt>こうしき</rt></ruby>ページだよ。</div><a class="srclink" href="https://kyoiku.pref.ibaraki.jp/gakko/health/physical-education/tairyoku-up/nawatobi/" target="_blank" rel="noopener"><ruby>公式<rt>こうしき</rt></ruby>ページを<ruby>開<rt>ひら</rt></ruby>く</a></div>
 <div class="srccard"><div class="t">はじめに（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<ruby>前<rt>まえ</rt></ruby>に<ruby>見<rt>み</rt></ruby>ておこう。</div><a class="srclink" href="https://www.youtube.com/watch?v=TO6KtXjCRCs" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a></div>
-<div class="srccard"><div class="t">アームラップ（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>きつける<ruby>技<rt>わざ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>だよ。</div><a class="srclink" href="https://www.youtube.com/watch?v=QjFLl54vVsA" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a></div>
+<div class="srccard"><div class="t">アームラップ（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>きつける<ruby>技<rt>わざ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>だよ。17<ruby>項目<rt>こうもく</rt></ruby>には<ruby>入<rt>はい</rt></ruby>っていないけれど、<ruby>前跳<rt>まえと</rt></ruby>びなどで<ruby>縄<rt>なわ</rt></ruby>のリズムに<ruby>慣<rt>な</rt></ruby>れてから、<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>挑戦<rt>ちょうせん</rt></ruby>してみよう。まわりと<ruby>間隔<rt>かんかく</rt></ruby>をあけてね。</div><div class="links"><a class="srclink" href="https://www.youtube.com/watch?v=QjFLl54vVsA" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a><button class="srclink" type="button" id="armCatBtn">いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</button></div></div>
 <div class="srccard"><div class="t"><ruby>全部見<rt>ぜんぶみ</rt></ruby>る（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>技<rt>わざ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>をまとめて<ruby>見<rt>み</rt></ruby>られるよ。</div><a class="srclink" href="https://www.youtube.com/watch?v=t2nqpDvmKJ0" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a></div>
 </div>
 </section>
 </main>
 
-<footer><ruby>動画<rt>どうが</rt></ruby>は<ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページへのリンクで<ruby>開<rt>ひら</rt></ruby>きます。<ruby>説明文<rt>せつめいぶん</rt></ruby>はTT-senseiのオリジナルです。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>端末<rt>たんまつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>保存<rt>ほぞん</rt></ruby>されます。</footer>
+<footer>お<ruby>手本<rt>てほん</rt></ruby><ruby>動画<rt>どうが</rt></ruby>はYouTubeで<ruby>開<rt>ひら</rt></ruby>きます（<ruby>動画<rt>どうが</rt></ruby>のもとは<ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページです）。<ruby>説明文<rt>せつめいぶん</rt></ruby>はTT-senseiのオリジナルです。<ruby>記録<rt>きろく</rt></ruby>は、この<ruby>端末<rt>たんまつ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>にだけ<ruby>保存<rt>ほぞん</rt></ruby>されます。</footer>
 </div>
 
 <script>
 const CATS=[
-{id:"basic",img:"https://tt-sensei.github.io/navi-character-/assets/characters/nami/expressions/07-encouraging.png",navi:"ナミ",cls:"c1",title:"<ruby>基本<rt>きほん</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けよう",plain:"基本を身に付けよう",desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さや<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>から、<ruby>前跳<rt>まえと</rt></ruby>びまで。まずはここから。",note:"まずはここから。あせらず、リズムよく。"},
-{id:"various",img:"https://tt-sensei.github.io/navi-character-/assets/characters/sora/expressions/02-happy.png",navi:"ソラ",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる技が増えると、連続わざも楽しくなるよ。"},
-{id:"double",img:"https://tt-sensei.github.io/navi-character-/assets/characters/tsuki/expressions/10-confident.png",navi:"ツキ",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びに<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳びに挑戦",desc:"1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>技<rt>わざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",note:"手首を速く回すのがコツ。無理のない回数から。"},
-{id:"longrope",img:"https://tt-sensei.github.io/navi-character-/assets/characters/riku/expressions/07-encouraging.png",navi:"リク",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"先生や大人のいるところで、声をかけ合って。"}
+{id:"basic",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/nami/expressions/07-encouraging.webp",navi:"ナミ",cls:"c1",title:"<ruby>基本<rt>きほん</rt></ruby>を<ruby>身<rt>み</rt></ruby>に<ruby>付<rt>つ</rt></ruby>けよう",plain:"基本を身に付けよう",desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さや<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>から、<ruby>前跳<rt>まえと</rt></ruby>びまで。まずはここから。",note:"まずはここから。あせらず、リズムよく。"},
+{id:"various",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/sora/expressions/02-happy.webp",navi:"ソラ",cls:"c2",title:"いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"いろいろな跳び方に挑戦",desc:"かけ<ruby>足跳<rt>あしと</rt></ruby>び、あや<ruby>跳<rt>と</rt></ruby>び、<ruby>交差跳<rt>こうさと</rt></ruby>びなど、<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やそう。",note:"できる技が増えると、連続わざも楽しくなるよ。"},
+{id:"double",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/tsuki/expressions/10-confident.webp",navi:"ツキ",cls:"c3",title:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びに<ruby>挑戦<rt>ちょうせん</rt></ruby>",plain:"二重跳びに挑戦",desc:"1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>技<rt>わざ</rt></ruby>に<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",note:"手首を速く回すのがコツ。無理のない回数から。"},
+{id:"longrope",img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/riku/expressions/07-encouraging.webp",navi:"リク",cls:"c4",title:"<ruby>大縄跳<rt>おおなわと</rt></ruby>び",plain:"大縄跳び",desc:"みんなで<ruby>力<rt>ちから</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせる<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>も<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>も<ruby>主役<rt>しゅやく</rt></ruby>だよ。",note:"先生や大人のいるところで、声をかけ合って。"}
 ];
 const SKILLS=[
 {id:"rope-length",cat:"basic",name:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ",plain:"縄の長さ",lv:1,desc:"<ruby>縄<rt>なわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>踏<rt>ふ</rt></ruby>んで、グリップがわきの<ruby>下<rt>した</rt></ruby>くらいに<ruby>来<rt>く</rt></ruby>る<ruby>長<rt>なが</rt></ruby>さが<ruby>目安<rt>めやす</rt></ruby>だよ。",point:"<ruby>長<rt>なが</rt></ruby>すぎると<ruby>回<rt>まわ</rt></ruby>しにくく、<ruby>短<rt>みじか</rt></ruby>すぎると<ruby>引<rt>ひ</rt></ruby>っかかりやすい。まず<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>う<ruby>長<rt>なが</rt></ruby>さに<ruby>合<rt>あ</rt></ruby>わせよう。",pit:"<ruby>友<rt>とも</rt></ruby>だちの<ruby>縄<rt>なわ</rt></ruby>をそのまま<ruby>使<rt>つか</rt></ruby>うと、<ruby>長<rt>なが</rt></ruby>さが<ruby>合<rt>あ</rt></ruby>わないことがあるよ。",video:null},
@@ -281,23 +312,26 @@ const SKILLS=[
 {id:"cross-double",cat:"double",name:"<ruby>交差二重跳<rt>こうさにじゅうと</rt></ruby>び",plain:"交差二重跳び",lv:4,desc:"<ruby>腕<rt>うで</rt></ruby>を<ruby>交差<rt>こうさ</rt></ruby>させたまま、<ruby>縄<rt>なわ</rt></ruby>を2<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>交差跳<rt>こうさと</rt></ruby>びと<ruby>二重跳<rt>にじゅうと</rt></ruby>び、<ruby>両方<rt>りょうほう</rt></ruby>が<ruby>安定<rt>あんてい</rt></ruby>してから<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。",pit:"<ruby>手<rt>て</rt></ruby>の<ruby>位置<rt>いち</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がると<ruby>回<rt>まわ</rt></ruby>しにくいよ。<ruby>腰<rt>こし</rt></ruby>の<ruby>横<rt>よこ</rt></ruby>で。",video:"tSCo_FRGqlY"},
 {id:"triple",cat:"double",name:"<ruby>三重跳<rt>さんじゅうと</rt></ruby>び",plain:"三重跳び",lv:5,desc:"1<ruby>回<rt>かい</rt></ruby>のジャンプで<ruby>縄<rt>なわ</rt></ruby>を3<ruby>回<rt>かい</rt></ruby><ruby>回<rt>まわ</rt></ruby>す、とても<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>二重跳<rt>にじゅうと</rt></ruby>びが<ruby>何回<rt>なんかい</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>くようになってから。<ruby>足首<rt>あしくび</rt></ruby>への<ruby>負担<rt>ふたん</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけて、<ruby>少<rt>すこ</rt></ruby>しずつ。",pit:"<ruby>無理<rt>むり</rt></ruby>に<ruby>回数<rt>かいすう</rt></ruby>を<ruby>増<rt>ふ</rt></ruby>やすと<ruby>足<rt>あし</rt></ruby>を<ruby>痛<rt>いた</rt></ruby>めやすいよ。<ruby>痛<rt>いた</rt></ruby>いときは<ruby>休<rt>やす</rt></ruby>もう。",video:"XliTGHrTUR8"},
 {id:"long-turn",cat:"longrope",name:"<ruby>回<rt>まわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>",plain:"回し方",lv:2,desc:"<ruby>大縄<rt>おおなわ</rt></ruby>を<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>。2<ruby>人<rt>にん</rt></ruby>で<ruby>息<rt>いき</rt></ruby>を<ruby>合<rt>あ</rt></ruby>わせて、<ruby>同<rt>おな</rt></ruby>じリズムで<ruby>回<rt>まわ</rt></ruby>そう。",point:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>地面<rt>じめん</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>をそろえると、<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>入<rt>はい</rt></ruby>りやすいよ。",pit:"<ruby>回<rt>まわ</rt></ruby>す<ruby>速<rt>はや</rt></ruby>さが<ruby>変<rt>か</rt></ruby>わると、<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>困<rt>こま</rt></ruby>るよ。<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。",video:null},
-{id:"long-enter",cat:"longrope",name:"<ruby>入<rt>はい</rt></ruby>るタイミング",plain:"入るタイミング",lv:2,desc:"<ruby>回<rt>まわ</rt></ruby>る<ruby>大縄<rt>おおなわ</rt></ruby>に、タイミングを<ruby>合<rt>あ</rt></ruby>わせて<ruby>入<rt>はい</rt></ruby>る<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>から<ruby>遠<rt>とお</rt></ruby>ざかる<ruby>時<rt>とき</rt></ruby>に、<ruby>思<rt>おも</rt></ruby>いきって<ruby>一歩<rt>いっぽ</rt></ruby><ruby>入<rt>はい</rt></ruby>ろう。",pit:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>見<rt>み</rt></ruby>すぎて<ruby>止<rt>と</rt></ruby>まると<ruby>入<rt>はい</rt></ruby>れないよ。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>の<ruby>手<rt>て</rt></ruby>を<ruby>見<rt>み</rt></ruby>よう。",video:null},
+{id:"long-enter",cat:"longrope",name:"<ruby>入<rt>はい</rt></ruby>るタイミング",plain:"入るタイミング",lv:2,desc:"<ruby>回<rt>まわ</rt></ruby>る<ruby>大縄<rt>おおなわ</rt></ruby>に、タイミングを<ruby>合<rt>あ</rt></ruby>わせて<ruby>入<rt>はい</rt></ruby>る<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>自分<rt>じぶん</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>へ<ruby>回<rt>まわ</rt></ruby>ってきて、<ruby>地面<rt>じめん</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たって<ruby>遠<rt>とお</rt></ruby>ざかる<ruby>時<rt>とき</rt></ruby>に、<ruby>思<rt>おも</rt></ruby>いきって<ruby>一歩<rt>いっぽ</rt></ruby><ruby>入<rt>はい</rt></ruby>ろう。<ruby>回<rt>まわ</rt></ruby>す<ruby>向<rt>む</rt></ruby>き（<ruby>迎<rt>むか</rt></ruby>え<ruby>縄<rt>なわ</rt></ruby>・<ruby>送<rt>おく</rt></ruby>り<ruby>縄<rt>なわ</rt></ruby>）で<ruby>縄<rt>なわ</rt></ruby>の<ruby>見<rt>み</rt></ruby>え<ruby>方<rt>かた</rt></ruby>と<ruby>入<rt>はい</rt></ruby>るタイミングは<ruby>変<rt>か</rt></ruby>わるよ。<ruby>向<rt>む</rt></ruby>きが<ruby>逆<rt>ぎゃく</rt></ruby>のときは<ruby>無理<rt>むり</rt></ruby>に<ruby>入<rt>はい</rt></ruby>らず、<ruby>先生<rt>せんせい</rt></ruby>や<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>かけに<ruby>合<rt>あ</rt></ruby>わせて<ruby>入<rt>はい</rt></ruby>ろう。",pit:"<ruby>縄<rt>なわ</rt></ruby>を<ruby>見<rt>み</rt></ruby>すぎて<ruby>止<rt>と</rt></ruby>まると<ruby>入<rt>はい</rt></ruby>れないよ。<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>の<ruby>手<rt>て</rt></ruby>を<ruby>見<rt>み</rt></ruby>よう。",video:null},
 {id:"long-jump",cat:"longrope",name:"<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>",plain:"跳び方",lv:2,desc:"<ruby>大縄<rt>おおなわ</rt></ruby>の<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>で、リズムよく<ruby>跳<rt>と</rt></ruby>ぶ<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>縄<rt>なわ</rt></ruby>が<ruby>地面<rt>じめん</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たる<ruby>音<rt>おと</rt></ruby>に<ruby>合<rt>あ</rt></ruby>わせて、<ruby>同<rt>おな</rt></ruby>じ<ruby>場所<rt>ばしょ</rt></ruby>で<ruby>軽<rt>かる</rt></ruby>く<ruby>跳<rt>と</rt></ruby>ぼう。",pit:"<ruby>前後<rt>ぜんご</rt></ruby>に<ruby>動<rt>うご</rt></ruby>くと<ruby>縄<rt>なわ</rt></ruby>に<ruby>当<rt>あ</rt></ruby>たりやすいよ。<ruby>真<rt>ま</rt></ruby>ん<ruby>中<rt>なか</rt></ruby>を<ruby>意識<rt>いしき</rt></ruby>しよう。",video:null},
 {id:"long-continue",cat:"longrope",name:"<ruby>連続跳<rt>れんぞくと</rt></ruby>び",plain:"連続跳び",lv:3,desc:"<ruby>何人<rt>なんにん</rt></ruby>かで<ruby>続<rt>つづ</rt></ruby>けて<ruby>大縄<rt>おおなわ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>り、<ruby>途切<rt>とぎ</rt></ruby>れずに<ruby>跳<rt>と</rt></ruby>ぶ<ruby>技<rt>わざ</rt></ruby>だよ。",point:"<ruby>前<rt>まえ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>入<rt>はい</rt></ruby>ったら、すぐ<ruby>次<rt>つぎ</rt></ruby>の<ruby>人<rt>ひと</rt></ruby>が<ruby>準備<rt>じゅんび</rt></ruby>する。<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。",pit:"<ruby>入<rt>はい</rt></ruby>る<ruby>間隔<rt>かんかく</rt></ruby>が<ruby>空<rt>あ</rt></ruby>くとリズムが<ruby>崩<rt>くず</rt></ruby>れるよ。<ruby>並<rt>なら</rt></ruby>ぶ<ruby>位置<rt>いち</rt></ruby>を<ruby>決<rt>き</rt></ruby>めよう。",video:null}
 ];
 const NAVI={
-basic:{img:"https://tt-sensei.github.io/navi-character-/assets/characters/nami/expressions/07-encouraging.png",name:"ナミ",line:"あせらなくて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。リズムを<ruby>感<rt>かん</rt></ruby>じながら<ruby>跳<rt>と</rt></ruby>んでみよう！"},
-various:{img:"https://tt-sensei.github.io/navi-character-/assets/characters/sora/expressions/02-happy.png",name:"ソラ",line:"<ruby>新<rt>あたら</rt></ruby>しい<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>、<ruby>楽<rt>たの</rt></ruby>しいよ！　まず1<ruby>回<rt>かい</rt></ruby>できたらすごい！"},
-double:{img:"https://tt-sensei.github.io/navi-character-/assets/characters/tsuki/expressions/10-confident.png",name:"ツキ",line:"<ruby>手首<rt>てくび</rt></ruby>を<ruby>速<rt>はや</rt></ruby>く！　できてる、すごいじゃん！"},
-longrope:{img:"https://tt-sensei.github.io/navi-character-/assets/characters/riku/expressions/07-encouraging.png",name:"リク",line:"みんなで<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。それがいちばんのコツだよ！"}
+basic:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/nami/expressions/07-encouraging.webp",name:"ナミ",line:"あせらなくて<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>。リズムを<ruby>感<rt>かん</rt></ruby>じながら<ruby>跳<rt>と</rt></ruby>んでみよう！"},
+various:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/sora/expressions/02-happy.webp",name:"ソラ",line:"<ruby>新<rt>あたら</rt></ruby>しい<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>、<ruby>楽<rt>たの</rt></ruby>しいよ！　まず1<ruby>回<rt>かい</rt></ruby>できたらすごい！"},
+double:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/tsuki/expressions/10-confident.webp",name:"ツキ",line:"<ruby>手首<rt>てくび</rt></ruby>を<ruby>速<rt>はや</rt></ruby>く！　できてる、すごいじゃん！"},
+longrope:{img:"https://tt-sensei.github.io/navi-character-/assets/web/characters/riku/expressions/07-encouraging.webp",name:"リク",line:"みんなで<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。それがいちばんのコツだよ！"}
 };
 const KEY="nawatobi-challenge-proto-v1";
-let state={done:{},counts:{},routine:[]};
+let state={done:{},counts:{},routine:[],furi:true};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)state=Object.assign(state,s);}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 const $=id=>document.getElementById(id);
 const skillById=id=>SKILLS.find(s=>s.id===id);
 const catById=id=>CATS.find(c=>c.id===id);
+function routineOk(id){const s=skillById(id);return !!s&&s.cat!=="longrope"&&id!=="rope-length"&&id!=="grip";}
+if(!Array.isArray(state.routine))state.routine=[];
+state.routine=state.routine.filter(routineOk);
 let curCat=null,curSkill=null;
 function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");}
 function stars(lv){return "★".repeat(lv)+"☆".repeat(5-lv);}
@@ -317,10 +351,10 @@ function renderEntrance(){
   b.addEventListener("click",()=>openCat(c.id));e.appendChild(b);
  });
  const b1=document.createElement("button");b1.type="button";b1.className="ecard c5";
- b1.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/characters/kai/expressions/04-idea.png" alt="カイ" onerror="this.style.display=\'none\'"><div class="t"><ruby>連続<rt>れんぞく</rt></ruby>わざづくり</div><div class="d"><ruby>技<rt>わざ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて、<ruby>自分<rt>じぶん</rt></ruby>だけの<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div><div class="cnt"><ruby>今<rt>いま</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>：'+state.routine.length+'こ</div>';
+ b1.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/kai/expressions/04-idea.webp" alt="カイ" onerror="this.style.display=\'none\'"><div class="t"><ruby>連続<rt>れんぞく</rt></ruby>わざづくり</div><div class="d"><ruby>技<rt>わざ</rt></ruby>を<ruby>並<rt>なら</rt></ruby>べて、<ruby>自分<rt>じぶん</rt></ruby>だけの<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div><div class="cnt"><ruby>今<rt>いま</rt></ruby>の<ruby>順番<rt>じゅんばん</rt></ruby>：'+state.routine.length+'こ</div>';
  b1.addEventListener("click",()=>{renderBuilder();show("builder");});e.appendChild(b1);
  const b2=document.createElement("button");b2.type="button";b2.className="ecard c6";
- b2.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/characters/saku/expressions/01-normal-smile.png" alt="サク" onerror="this.style.display=\'none\'"><div class="t"><ruby>資料室<rt>しりょうしつ</rt></ruby></div><div class="d"><ruby>公式<rt>こうしき</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>・<ruby>動画<rt>どうが</rt></ruby>へのリンクがまとまっているよ。</div><div class="cnt"><ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページ</div>';
+ b2.innerHTML='<img class="icon" src="https://tt-sensei.github.io/navi-character-/assets/web/characters/saku/expressions/01-normal-smile.webp" alt="サク" onerror="this.style.display=\'none\'"><div class="t"><ruby>資料室<rt>しりょうしつ</rt></ruby></div><div class="d"><ruby>公式<rt>こうしき</rt></ruby>の<ruby>資料<rt>しりょう</rt></ruby>・<ruby>動画<rt>どうが</rt></ruby>へのリンクがまとまっているよ。</div><div class="cnt"><ruby>茨城県教育委員会<rt>いばらきけんきょういくいいんかい</rt></ruby>の<ruby>公式<rt>こうしき</rt></ruby>ページ</div>';
  b2.addEventListener("click",()=>show("src"));e.appendChild(b2);
 }
 function openCat(id){
@@ -332,7 +366,7 @@ function openCat(id){
  const g=$("skillGrid");g.className="grid"+(list.length===4?" four":"");g.innerHTML="";
  list.forEach(s=>{
   const card=document.createElement("article");card.className="scard";
-  card.innerHTML='<button type="button" class="cardmain" aria-label="'+s.plain+'の詳しく見る"><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span><span class="ds">'+s.desc+'</span><span class="more"><ruby>詳<rt>くわ</rt></ruby>しく<ruby>見<rt>み</rt></ruby>る →</span></button><div class="row"><button type="button" class="donebtn'+(state.done[s.id]?" done":"")+'" aria-pressed="'+!!state.done[s.id]+'">'+(state.done[s.id]?"できた！ ✓":"できた！")+'</button><span class="sttag'+(state.done[s.id]?" done":"")+'">'+(state.done[s.id]?"✓ できた":"<ruby>練習中<rt>れんしゅうちゅう</rt></ruby>")+'</span><span class="count"><ruby>練習<rt>れんしゅう</rt></ruby> '+(state.counts[s.id]||0)+'<ruby>回<rt>かい</rt></ruby></span>'+(s.video?'<span class="vtag">▶ <ruby>動画<rt>どうが</rt></ruby>あり</span>':"")+'</div>';
+  card.innerHTML='<button type="button" class="cardmain" aria-label="'+s.plain+'の詳しく見る"><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span><span class="ds">'+s.desc+'</span><span class="more"><ruby>詳<rt>くわ</rt></ruby>しく<ruby>見<rt>み</rt></ruby>る →</span></button><div class="row"><button type="button" class="donebtn'+(state.done[s.id]?" done":"")+'" aria-pressed="'+!!state.done[s.id]+'">'+(state.done[s.id]?"できた！ ✓":"できた！")+'</button><span class="sttag'+(state.done[s.id]?" done":"")+'">'+(state.done[s.id]?"✓ できた":"<ruby>練習中<rt>れんしゅうちゅう</rt></ruby>")+'</span><span class="count"><ruby>練習<rt>れんしゅう</rt></ruby>した<ruby>回数<rt>かいすう</rt></ruby> '+(state.counts[s.id]||0)+'<ruby>回<rt>かい</rt></ruby></span>'+(s.video?'<span class="vtag">▶ <ruby>動画<rt>どうが</rt></ruby>あり</span>':"")+'</div>';
   card.querySelector(".cardmain").addEventListener("click",()=>openDetail(s.id));
   card.querySelector(".donebtn").addEventListener("click",ev=>{ev.stopPropagation();toggleDone(s.id);openCat(id);renderRecord();renderEntrance();});
   g.appendChild(card);
@@ -344,15 +378,15 @@ function openDetail(id){
  curSkill=id;const s=skillById(id);const c=catById(s.cat);
  $("detailCat").innerHTML=c.title;
  const d=$("detailCard");
- d.innerHTML='<div><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span></div>'
+ d.innerHTML='<div class="dscroll"><div><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span></div>'
  +'<div class="ds">'+s.desc+'</div>'
  +'<div class="cols"><div class="box point"><h3>◎ できるポイント</h3>'+s.point+'</div><div class="box pit"><h3>△ つまずきやすいポイント</h3>'+s.pit+'</div></div>'
  +'<div class="navi-tip"><img src="'+NAVI[s.cat].img+'" alt="'+NAVI[s.cat].name+'" onerror="this.style.display=\'none\'"><div class="bubble">'+NAVI[s.cat].name+'「'+NAVI[s.cat].line+'」</div></div>'
- +'<div class="safenote"><b>⚠ <ruby>安全<rt>あんぜん</rt></ruby>のために</b>　<ruby>痛<rt>いた</rt></ruby>みや<ruby>疲<rt>つか</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じたら<ruby>休<rt>やす</rt></ruby>もう。まわりの<ruby>人<rt>ひと</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>をあけよう。<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>は、<ruby>基本<rt>きほん</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きが<ruby>安定<rt>あんてい</rt></ruby>してから<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。'+(s.cat==="longrope"?"<ruby>大縄<rt>おおなわ</rt></ruby>は、<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>と<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。":"")+'</div>'
+ +'<div class="safenote"><b>⚠ <ruby>安全<rt>あんぜん</rt></ruby>のために</b>　<ruby>痛<rt>いた</rt></ruby>みや<ruby>疲<rt>つか</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じたら<ruby>休<rt>やす</rt></ruby>もう。まわりの<ruby>人<rt>ひと</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>をあけよう。<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>は、<ruby>基本<rt>きほん</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きが<ruby>安定<rt>あんてい</rt></ruby>してから<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。'+(s.cat==="longrope"?"<ruby>大縄<rt>おおなわ</rt></ruby>は、<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>と<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。":"")+'</div></div>'
  +'<div class="dactions">'
  +(s.video?'<a class="videobtn" href="https://www.youtube.com/watch?v='+s.video+'" target="_blank" rel="noopener">▶ お<ruby>手本<rt>てほん</rt></ruby><ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a>':'<span class="novideo">この<ruby>項目<rt>こうもく</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>はないよ。<ruby>資料室<rt>しりょうしつ</rt></ruby>も<ruby>見<rt>み</rt></ruby>てみよう。</span>')
- +'<div class="practice"><ruby>練習<rt>れんしゅう</rt></ruby><button type="button" class="pbtn" id="cntMinus" aria-label="へらす">−</button><span id="cntNum">'+(state.counts[id]||0)+'</span><ruby>回<rt>かい</rt></ruby><button type="button" class="pbtn" id="cntPlus" aria-label="ふやす">＋</button></div>'
- +'<div class="donewrap"><span class="criterion">ポイントを<ruby>意識<rt>いしき</rt></ruby>して、<ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>ったら<ruby>記録<rt>きろく</rt></ruby>しよう。</span><button type="button" class="bigdone'+(state.done[id]?" done":"")+'" id="detailDone" aria-pressed="'+!!state.done[id]+'">'+(state.done[id]?"できた！ ✓":"できた！")+'</button></div>'
+ +'<div class="practice"><ruby>練習<rt>れんしゅう</rt></ruby>した<ruby>回数<rt>かいすう</rt></ruby><button type="button" class="pbtn" id="cntMinus" aria-label="へらす">−</button><span id="cntNum">'+(state.counts[id]||0)+'</span><ruby>回<rt>かい</rt></ruby><button type="button" class="pbtn" id="cntPlus" aria-label="ふやす">＋</button></div>'
+ +'<div class="donewrap"><span class="criterion">ポイントを<ruby>意識<rt>いしき</rt></ruby>して<ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>ったら<ruby>記録<rt>きろく</rt></ruby>しよう。<ruby>練習<rt>れんしゅう</rt></ruby>した<ruby>回数<rt>かいすう</rt></ruby>は<ruby>条件<rt>じょうけん</rt></ruby>ではないよ。</span><button type="button" class="bigdone'+(state.done[id]?" done":"")+'" id="detailDone" aria-pressed="'+!!state.done[id]+'">'+(state.done[id]?"できた！ ✓":"できた！")+'</button></div>'
  +'</div>';
  $("cntPlus").addEventListener("click",()=>{state.counts[id]=(state.counts[id]||0)+1;save();$("cntNum").textContent=state.counts[id];});
  $("cntMinus").addEventListener("click",()=>{state.counts[id]=Math.max(0,(state.counts[id]||0)-1);save();$("cntNum").textContent=state.counts[id];});
@@ -362,14 +396,14 @@ function openDetail(id){
 function renderBuilder(){
  const p=$("palette");p.innerHTML="";
  CATS.forEach(c=>{
-  SKILLS.filter(s=>s.cat===c.id).forEach(s=>{
+  SKILLS.filter(s=>s.cat===c.id&&routineOk(s.id)).forEach(s=>{
    const b=document.createElement("button");b.type="button";b.className="pick";b.innerHTML="＋ "+s.name;
    b.addEventListener("click",()=>{state.routine.push(s.id);save();renderBuilder();renderEntrance();});
    p.appendChild(b);
   });
  });
  const seq=$("seq");seq.innerHTML="";
- if(state.routine.length===0){seq.innerHTML='<div class="empty">まだ<ruby>順番<rt>じゅんばん</rt></ruby>が<ruby>空<rt>から</rt></ruby>だよ。<br><ruby>左<rt>ひだり</rt></ruby>の<ruby>技<rt>わざ</rt></ruby>を<ruby>押<rt>お</rt></ruby>して、<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div>';return;}
+ if(state.routine.length===0){seq.innerHTML='<div class="empty">まだ<ruby>順番<rt>じゅんばん</rt></ruby>が<ruby>空<rt>から</rt></ruby>だよ。<br>①の<ruby>技<rt>わざ</rt></ruby>を<ruby>押<rt>お</rt></ruby>して、<ruby>跳<rt>と</rt></ruby>ぶ<ruby>順番<rt>じゅんばん</rt></ruby>を<ruby>作<rt>つく</rt></ruby>ろう。</div>';return;}
  state.routine.forEach((id,i)=>{
   const s=skillById(id);if(!s)return;
   const row=document.createElement("div");row.className="seqitem";
@@ -384,16 +418,27 @@ function renderBuilder(){
   seq.appendChild(row);
  });
 }
-$("seqReset").addEventListener("click",()=>{state.routine=[];save();renderBuilder();renderEntrance();});
+let resetArm=false,resetTimer=null;
+function disarmReset(){resetArm=false;clearTimeout(resetTimer);$("seqReset").innerHTML="<ruby>順番<rt>じゅんばん</rt></ruby>をリセット";}
+$("seqReset").addEventListener("click",()=>{
+ if(state.routine.length===0)return;
+ if(!resetArm){resetArm=true;$("seqReset").innerHTML="ほんとうに<ruby>消<rt>け</rt></ruby>す？　もう<ruby>一度<rt>いちど</rt></ruby><ruby>押<rt>お</rt></ruby>して";clearTimeout(resetTimer);resetTimer=setTimeout(disarmReset,4000);return;}
+ disarmReset();state.routine=[];save();renderBuilder();renderEntrance();
+});
 $("homeBtn").addEventListener("click",()=>{renderRecord();renderEntrance();show("top");});
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{renderRecord();renderEntrance();show(b.dataset.go);}));
 $("detailBack").addEventListener("click",()=>{if(curCat)openCat(curCat);else show("top");});
-$("furiBtn").addEventListener("click",()=>{
- const off=document.body.classList.toggle("nofuri");
+$("armCatBtn").addEventListener("click",()=>openCat("various"));
+function applyFuri(){
+ const off=state.furi===false;
+ document.body.classList.toggle("nofuri",off);
  $("furiBtn").textContent=off?"ふりがな OFF":"ふりがな ON";
  $("furiBtn").classList.toggle("on",!off);
+}
+$("furiBtn").addEventListener("click",()=>{
+ state.furi=state.furi===false?true:false;save();applyFuri();
 });
-renderRecord();renderEntrance();
+applyFuri();renderRecord();renderEntrance();
 </script>
 </body>
 </html>
