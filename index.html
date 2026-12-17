@@ -561,6 +561,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
  .rc-num{width:110px;font-size:26px}
  .rc-row{flex-wrap:wrap;gap:8px}
 }
+.pointbtn{white-space:nowrap;flex:none;font:inherit;font-size:15px;font-weight:800;color:#0e7c8c;background:#e6f4f7;border:2px solid #9fd3dd;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:48px}
+.rc-point{font:inherit;font-size:16px;font-weight:800;color:#0e7c8c;background:#e6f4f7;border:2px solid #9fd3dd;border-radius:999px;padding:11px 20px;cursor:pointer;min-height:48px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -603,11 +605,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 <div class="homepanel">
 <div class="homehead">
 <h2>れんしゅうの<ruby>入り口<rt>いりぐち</rt></ruby></h2>
-<div class="record">
-<div class="big"><ruby>学習<rt>がくしゅう</rt></ruby>の<ruby>記録<rt>きろく</rt></ruby>　できた<ruby>項目<rt>こうもく</rt></ruby>　<span id="doneNum">0</span> / <span id="totalNum">18</span> <ruby>項目<rt>こうもく</rt></ruby></div>
-<div class="bar" role="progressbar" aria-label="できた項目" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><i id="progFill"></i></div>
-<div class="msg" id="recordMsg"><ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>った<ruby>項目<rt>こうもく</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しよう。</div>
-</div>
 </div>
 <p class="homehint">★は<ruby>難<rt>むずか</rt></ruby>しさの<ruby>目安<rt>めやす</rt></ruby>だよ。<ruby>学年<rt>がくねん</rt></ruby>や<ruby>決<rt>き</rt></ruby>まった<ruby>順番<rt>じゅんばん</rt></ruby>はないよ。<ruby>自分<rt>じぶん</rt></ruby>に<ruby>合<rt>あ</rt></ruby>った<ruby>技<rt>わざ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぼう。</p>
 <div class="entrance" id="entrance"></div>
@@ -985,23 +982,17 @@ function routineOk(id){const s=skillById(id);return !!s&&s.cat!=="longrope"&&id!
 if(!Array.isArray(state.routine))state.routine=[];
 if(!state.stepDone||typeof state.stepDone!=="object"||Array.isArray(state.stepDone))state.stepDone={};
 state.routine=state.routine.filter(routineOk);
-let curCat=null,curSkill=null;
+let curCat=null,curSkill=null,detailReturn=null;
 function show(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$("view-"+name).classList.add("active");}
 function stars(lv){return "★".repeat(lv)+"☆".repeat(5-lv);}
-function renderRecord(){
- const done=SKILLS.filter(s=>state.done[s.id]).length;
- $("doneNum").textContent=done;$("totalNum").textContent=SKILLS.length;
- $("progFill").style.width=(done/SKILLS.length*100)+"%";$("progFill").parentElement.setAttribute("aria-valuemax",SKILLS.length);$("progFill").parentElement.setAttribute("aria-valuenow",done);
- $("recordMsg").innerHTML=done===0?"<ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>った<ruby>項目<rt>こうもく</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しよう。":done===SKILLS.length?"ぜんぶできたね。すごい！":"いい<ruby>調子<rt>ちょうし</rt></ruby>！ <ruby>次<rt>つぎ</rt></ruby>の<ruby>項目<rt>こうもく</rt></ruby>にも<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。";
-}
 function renderEntrance(){
  if(typeof updateRecordEntry==="function")updateRecordEntry();
  const e=$("entrance");e.innerHTML="";
  CATS.forEach(c=>{
   const list=SKILLS.filter(s=>s.cat===c.id);
-  const done=list.filter(s=>state.done[s.id]).length;
+  const rec=list.filter(s=>rcRecords(s.id).length>0).length;
   const b=document.createElement("button");b.type="button";b.className="ecard "+c.cls;
-  b.innerHTML='<img class="icon" src="'+c.img+'" alt="'+c.navi+'" onerror="this.style.display=\'none\'"><div class="t">'+c.title+'</div><div class="d">'+c.desc+'</div><div class="cnt">'+list.length+'この<ruby>項目<rt>こうもく</rt></ruby>　できた '+done+' / '+list.length+'</div>';
+  b.innerHTML='<img class="icon" src="'+c.img+'" alt="'+c.navi+'" onerror="this.style.display=\'none\'"><div class="t">'+c.title+'</div><div class="d">'+c.desc+'</div><div class="cnt">'+list.length+'この<ruby>項目<rt>こうもく</rt></ruby>　<ruby>記録<rt>きろく</rt></ruby>した<ruby>技<rt>わざ</rt></ruby> '+rec+'こ</div>';
   b.addEventListener("click",()=>openCat(c.id));e.appendChild(b);
  });
  const b1=document.createElement("button");b1.type="button";b1.className="ecard c5";
@@ -1014,20 +1005,19 @@ function renderEntrance(){
 function openCat(id){
  curCat=id;const c=catById(id);
  const list=SKILLS.filter(s=>s.cat===id);
- const doneCnt=list.filter(s=>state.done[s.id]).length;
  $("catTitle").innerHTML=c.title;
- $("catNote").innerHTML=c.note+"　できた "+doneCnt+" / "+list.length+" <ruby>項目<rt>こうもく</rt></ruby>";
+ $("catNote").innerHTML=c.note;
  const g=$("skillGrid");g.className="grid"+(list.length===4?" four":"");g.innerHTML="";
  list.forEach(s=>{
   const card=document.createElement("article");card.className="scard";
-  card.innerHTML='<button type="button" class="cardmain" aria-label="'+s.plain+'の詳しく見る"><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span><span class="ds">'+s.desc+'</span><span class="more"><ruby>詳<rt>くわ</rt></ruby>しく<ruby>見<rt>み</rt></ruby>る →</span></button><div class="row"><button type="button" class="donebtn'+(state.done[s.id]?" done":"")+'" aria-pressed="'+!!state.done[s.id]+'">'+(state.done[s.id]?"できた！ ✓":"できた！")+'</button><span class="sttag'+(state.done[s.id]?" done":"")+'">'+(state.done[s.id]?"✓ できた":"<ruby>練習中<rt>れんしゅうちゅう</rt></ruby>")+'</span><span class="count"><ruby>練習<rt>れんしゅう</rt></ruby>した<ruby>回数<rt>かいすう</rt></ruby> '+(state.counts[s.id]||0)+'<ruby>回<rt>かい</rt></ruby></span>'+(s.video?'<span class="vtag">▶ <ruby>動画<rt>どうが</rt></ruby>あり</span>':"")+'</div>';
+  const best=rcBest(s.id);
+  const recTag=RC_SKIP.indexOf(s.id)>=0?"":(best>0?'<span class="count">🏆 <ruby>最高記録<rt>さいこうきろく</rt></ruby> '+best+'<ruby>回<rt>かい</rt></ruby></span>':'<span class="count">まだ<ruby>記録<rt>きろく</rt></ruby>がないよ</span>');
+  card.innerHTML='<button type="button" class="cardmain" aria-label="'+s.plain+'の詳しく見る"><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span><span class="ds">'+s.desc+'</span><span class="more"><ruby>詳<rt>くわ</rt></ruby>しく<ruby>見<rt>み</rt></ruby>る →</span></button><div class="row">'+recTag+(s.video?'<span class="vtag">▶ <ruby>動画<rt>どうが</rt></ruby>あり</span>':"")+'</div>';
   card.querySelector(".cardmain").addEventListener("click",()=>openDetail(s.id));
-  card.querySelector(".donebtn").addEventListener("click",ev=>{ev.stopPropagation();toggleDone(s.id);openCat(id);renderRecord();renderEntrance();});
   g.appendChild(card);
  });
  show("cat");
 }
-function toggleDone(id){state.done[id]=!state.done[id];if(!state.done[id])delete state.done[id];save();}
 
 function renderPracticePath(id){
  const guide=PRACTICE_GUIDES[id];
@@ -1081,8 +1071,9 @@ function bindPracticePath(id){
  });
 }
 
-function openDetail(id){
- curSkill=id;const s=skillById(id);const c=catById(s.cat);
+function openDetail(id,from){
+ curSkill=id;detailReturn=from||null;const s=skillById(id);const c=catById(s.cat);
+ $("detailBack").innerHTML=detailReturn==="record"?"← きろくカードへもどる":"← <ruby>項目<rt>こうもく</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby>へもどる";
  $("detailCat").innerHTML=c.title;
  const d=$("detailCard");
  d.innerHTML='<div class="dscroll"><div><span class="nm">'+s.name+'</span><span class="lv">'+stars(s.lv)+'</span></div>'
@@ -1092,13 +1083,10 @@ function openDetail(id){
  +'<div class="navi-tip"><img src="'+NAVI[s.cat].img+'" alt="'+NAVI[s.cat].name+'" onerror="this.style.display=\'none\'"><div class="bubble">'+NAVI[s.cat].name+'「'+NAVI[s.cat].line+'」</div></div>'
  +'<div class="safenote"><b>⚠ <ruby>安全<rt>あんぜん</rt></ruby>のために</b>　<ruby>痛<rt>いた</rt></ruby>みや<ruby>疲<rt>つか</rt></ruby>れを<ruby>感<rt>かん</rt></ruby>じたら<ruby>休<rt>やす</rt></ruby>もう。まわりの<ruby>人<rt>ひと</rt></ruby>との<ruby>距離<rt>きょり</rt></ruby>をあけよう。<ruby>難<rt>むずか</rt></ruby>しい<ruby>技<rt>わざ</rt></ruby>は、<ruby>基本<rt>きほん</rt></ruby>の<ruby>動<rt>うご</rt></ruby>きが<ruby>安定<rt>あんてい</rt></ruby>してから<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。'+(s.cat==="longrope"?"<ruby>大縄<rt>おおなわ</rt></ruby>は、<ruby>回<rt>まわ</rt></ruby>す<ruby>人<rt>ひと</rt></ruby>と<ruby>跳<rt>と</rt></ruby>ぶ<ruby>人<rt>ひと</rt></ruby>が<ruby>声<rt>こえ</rt></ruby>をかけ<ruby>合<rt>あ</rt></ruby>おう。":"")+'</div></div>'
  +'<div class="dactions">'
+ +(RC_SKIP.indexOf(id)<0?'<button type="button" class="pointbtn" id="detailRecord">📝 きろくカードで<ruby>記録<rt>きろく</rt></ruby>する</button>':"")
  +(s.video?'<a class="videobtn" href="https://www.youtube.com/watch?v='+s.video+'" target="_blank" rel="noopener">▶ お<ruby>手本<rt>てほん</rt></ruby><ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a>':'<span class="novideo">この<ruby>項目<rt>こうもく</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>はないよ。<ruby>資料室<rt>しりょうしつ</rt></ruby>も<ruby>見<rt>み</rt></ruby>てみよう。</span>')
- +'<div class="practice"><ruby>練習<rt>れんしゅう</rt></ruby>した<ruby>回数<rt>かいすう</rt></ruby><button type="button" class="pbtn" id="cntMinus" aria-label="へらす">−</button><span id="cntNum">'+(state.counts[id]||0)+'</span><ruby>回<rt>かい</rt></ruby><button type="button" class="pbtn" id="cntPlus" aria-label="ふやす">＋</button></div>'
- +'<div class="donewrap"><span class="criterion">ポイントを<ruby>意識<rt>いしき</rt></ruby>して、できたと<ruby>思<rt>おも</rt></ruby>ったら<ruby>記録<rt>きろく</rt></ruby>しよう。<ruby>回数<rt>かいすう</rt></ruby>は<ruby>合格<rt>ごうかく</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>ではないよ。</span><button type="button" class="bigdone'+(state.done[id]?" done":"")+'" id="detailDone" aria-pressed="'+!!state.done[id]+'">'+(state.done[id]?"できた！ ✓":"できた！")+'</button></div>'
  +'</div>';
- $("cntPlus").addEventListener("click",()=>{state.counts[id]=(state.counts[id]||0)+1;save();$("cntNum").textContent=state.counts[id];});
- $("cntMinus").addEventListener("click",()=>{state.counts[id]=Math.max(0,(state.counts[id]||0)-1);save();$("cntNum").textContent=state.counts[id];});
- $("detailDone").addEventListener("click",()=>{toggleDone(id);openDetail(id);renderRecord();renderEntrance();});
+ const dr=$("detailRecord");if(dr)dr.addEventListener("click",()=>{rcSel=id;openRecordCard();});
  bindPracticePath(id);
  show("detail");
 }
@@ -1135,9 +1123,9 @@ $("seqReset").addEventListener("click",()=>{
  disarmReset();state.routine=[];save();renderBuilder();renderEntrance();
 });
 document.querySelectorAll("[data-skilljump]").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.skilljump)));
-$("homeBtn").addEventListener("click",()=>{renderRecord();renderEntrance();show("top");});
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{renderRecord();renderEntrance();show(b.dataset.go);}));
-$("detailBack").addEventListener("click",()=>{if(curCat)openCat(curCat);else show("top");});
+$("homeBtn").addEventListener("click",()=>{renderEntrance();show("top");});
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{renderEntrance();show(b.dataset.go);}));
+$("detailBack").addEventListener("click",()=>{if(detailReturn==="record"){detailReturn=null;openRecordCard();}else if(curCat)openCat(curCat);else show("top");});
 $("armCatBtn").addEventListener("click",()=>openCat("various"));
 function applyFuri(){
  const off=state.furi===false;
@@ -1197,6 +1185,7 @@ function renderRcCard(msg){
  }else{
   html+='<div class="rc-bestbox">まだ<ruby>記録<rt>きろく</rt></ruby>がないよ。<ruby>跳<rt>と</rt></ruby>んだら、ここに<ruby>記録<rt>きろく</rt></ruby>してみよう。</div>';
  }
+ html+='<div><button type="button" class="rc-point" id="rcPoint">💡 <ruby>跳<rt>と</rt></ruby>べないときは、この<ruby>技<rt>わざ</rt></ruby>のポイントを<ruby>見<rt>み</rt></ruby>る →</button></div>';
  html+='<div class="rc-inputrow">'
   +'<button type="button" class="rc-step" id="rcMinus" aria-label="へらす">−</button>'
   +'<input class="rc-num" id="rcNum" type="number" inputmode="numeric" min="1" max="9999" placeholder="0" aria-label="跳んだ回数">'
@@ -1218,6 +1207,7 @@ function renderRcCard(msg){
   ).join("")+"</div>";
  }
  box.innerHTML=html;
+ $("rcPoint").addEventListener("click",()=>openDetail(rcSel,"record"));
  const num=$("rcNum");
  const bump=d=>{let v=parseInt(num.value,10);if(isNaN(v))v=0;v=Math.max(0,Math.min(9999,v+d));num.value=v===0?"":v;num.focus();};
  $("rcMinus").addEventListener("click",()=>bump(-1));
@@ -1250,7 +1240,7 @@ function openRecordCard(){renderRcList();renderRcCard("");show("record");}
 $("recordEntry").addEventListener("click",openRecordCard);
 updateRecordEntry();
 
-applyFuri();renderRecord();renderEntrance();
+applyFuri();renderEntrance();
 </script>
 </body>
 </html>
