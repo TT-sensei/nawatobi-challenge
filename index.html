@@ -504,6 +504,63 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
  .trouble-box{padding:10px}
 }
 
+
+/* ── きろくカード ── */
+.record-entry{display:flex;align-items:center;gap:14px;width:100%;font:inherit;text-align:left;background:#fff;border:1px solid var(--line);border-radius:20px;padding:13px 18px;cursor:pointer;box-shadow:0 5px 18px rgba(35,64,77,.055);transition:background .15s,border-color .15s}
+.record-entry:hover{background:#f2f9fb;border-color:#84b7c9}
+.re-icon{flex:none;width:52px;height:52px;border-radius:50%;background:#e7f3f7;display:flex;align-items:center;justify-content:center;font-size:27px}
+.re-main{flex:1;min-width:0}
+.re-t{display:block;font-size:20px;font-weight:800;color:#245f78;line-height:1.35}
+.re-d{display:block;font-size:14px;color:var(--sub);line-height:1.5;margin-top:2px}
+.re-cnt{flex:none;font-size:13px;font-weight:700;color:#33565f;background:#eef6f8;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.re-go{flex:none;font-size:16px;font-weight:800;color:var(--accent);white-space:nowrap}
+.record-layout{flex:1;display:grid;grid-template-columns:330px 1fr;gap:14px;min-height:0}
+.rc-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px;min-height:0}
+.rc-cat{font-size:13px;font-weight:800;color:var(--sub);margin:8px 2px 0}
+.rc-cat:first-child{margin-top:0}
+.rc-pick{font:inherit;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;font-size:16px;font-weight:700;padding:9px 13px;border-radius:14px;border:2px solid var(--line);background:#f7fbfc;color:var(--ink);cursor:pointer;min-height:48px}
+.rc-pick:hover{border-color:#84b7c9}
+.rc-pick.sel{border-color:var(--accent);background:#e7f3f7}
+.rc-best{flex:none;font-size:12.5px;font-weight:800;color:#9a6a00;background:#fff4e5;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.rc-note{font-size:13px;color:var(--sub);line-height:1.55;margin-top:10px}
+.rc-main{overflow-y:auto}
+.rc-skillname{font-size:26px;font-weight:800;color:#245f78;line-height:1.4}
+.rc-bestbox{margin-top:10px;background:#fff8e6;border:2px solid #f0dfb7;border-radius:16px;padding:10px 16px;font-size:16px;line-height:1.6}
+.rc-bestbox b{font-size:22px;color:#9a6a00}
+.rc-inputrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.rc-step{font:inherit;font-size:24px;font-weight:800;width:54px;height:54px;flex:none;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.rc-num{font:inherit;font-size:30px;font-weight:800;width:130px;text-align:center;padding:8px 6px;border:2px solid var(--line);border-radius:14px;color:var(--ink);background:#fff}
+.rc-num:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.rc-kai{font-size:18px;font-weight:800}
+.rc-quick{display:flex;gap:8px;flex-wrap:wrap}
+.rc-qbtn{font:inherit;font-size:15px;font-weight:800;padding:9px 15px;border-radius:999px;border:2px solid var(--line);background:#f7fbfc;color:#246b85;cursor:pointer;min-height:46px}
+.rc-qbtn:hover{border-color:#84b7c9}
+.rc-daterow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:15px;font-weight:700;color:var(--sub)}
+.rc-date{font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border:2px solid var(--line);border-radius:12px;color:var(--ink);background:#fff;min-height:46px}
+.rc-add{font:inherit;font-size:19px;font-weight:800;color:#fff;background:var(--ok);border:none;border-radius:999px;padding:13px 30px;cursor:pointer;min-height:56px;margin-top:14px}
+.rc-msg{font-size:15px;font-weight:800;color:var(--ok);margin-top:10px;min-height:22px;line-height:1.5}
+.rc-hist-title{font-size:17px;font-weight:800;color:#245f78;margin-top:18px}
+.rc-hist{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.rc-row{display:flex;align-items:center;gap:12px;background:#f7fbfc;border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15.5px}
+.rc-row .rc-d{color:var(--sub);font-weight:700;white-space:nowrap}
+.rc-row .rc-n{font-weight:800;font-size:18px;white-space:nowrap}
+.rc-row .rc-top{font-size:12.5px;font-weight:800;color:#9a6a00;background:#fff4e5;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.rc-del{margin-left:auto;font:inherit;font-size:13.5px;font-weight:800;padding:7px 13px;border-radius:999px;border:2px solid #ffb3c2;background:#fff;color:#c0395e;cursor:pointer;min-height:42px;white-space:nowrap}
+.rc-empty{color:var(--sub);font-size:15.5px;line-height:1.7;margin-top:8px}
+@media (orientation:portrait){
+ .record-layout{grid-template-columns:1fr;flex:none}
+ .rc-list{overflow:visible;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+ .rc-cat{grid-column:1/-1}
+ .rc-main{overflow:visible}
+}
+@media (max-width:640px){
+ .record-entry{flex-wrap:wrap;padding:12px 14px}
+ .re-cnt{order:3}
+ .rc-list{grid-template-columns:1fr 1fr}
+ .rc-pick{font-size:14.5px;padding:8px 10px}
+ .rc-num{width:110px;font-size:26px}
+ .rc-row{flex-wrap:wrap;gap:8px}
+}
 </style>
 </head>
 <body>
@@ -537,6 +594,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 <li><ruby>大縄<rt>おおなわ</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>や<ruby>大人<rt>おとな</rt></ruby>のいるところで</li>
 </ul>
 </div>
+<button type="button" class="record-entry" id="recordEntry">
+<span class="re-icon" aria-hidden="true">📝</span>
+<span class="re-main"><span class="re-t">きろくカード</span><span class="re-d"><ruby>跳<rt>と</rt></ruby>んだ<ruby>回数<rt>かいすう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>して、<ruby>最高記録<rt>さいこうきろく</rt></ruby>と<ruby>日付<rt>ひづけ</rt></ruby>ごとの<ruby>記録<rt>きろく</rt></ruby>を<ruby>見<rt>み</rt></ruby>よう。</span></span>
+<span class="re-cnt" id="recordEntryCnt"></span>
+<span class="re-go"><ruby>開<rt>ひら</rt></ruby>く →</span>
+</button>
 <div class="homepanel">
 <div class="homehead">
 <h2>れんしゅうの<ruby>入り口<rt>いりぐち</rt></ruby></h2>
@@ -618,6 +681,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #287d98;outline-offset:3p
 <div class="srccard"><div class="t">はじめに（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>める<ruby>前<rt>まえ</rt></ruby>に<ruby>見<rt>み</rt></ruby>ておこう。</div><a class="srclink" href="https://www.youtube.com/watch?v=TO6KtXjCRCs" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a></div>
 <div class="srccard"><div class="t">アームラップ（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>縄<rt>なわ</rt></ruby>を<ruby>体<rt>からだ</rt></ruby>に<ruby>巻<rt>ま</rt></ruby>きつける<ruby>技<rt>わざ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>だよ。17<ruby>項目<rt>こうもく</rt></ruby>には<ruby>入<rt>はい</rt></ruby>っていないけれど、<ruby>前跳<rt>まえと</rt></ruby>びなどで<ruby>縄<rt>なわ</rt></ruby>のリズムに<ruby>慣<rt>な</rt></ruby>れてから、<ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>て<ruby>挑戦<rt>ちょうせん</rt></ruby>してみよう。まわりと<ruby>間隔<rt>かんかく</rt></ruby>をあけてね。</div><div class="links"><a class="srclink" href="https://www.youtube.com/watch?v=QjFLl54vVsA" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a><button class="srclink" type="button" id="armCatBtn">いろいろな<ruby>跳<rt>と</rt></ruby>び<ruby>方<rt>かた</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</button></div></div>
 <div class="srccard"><div class="t"><ruby>全部見<rt>ぜんぶみ</rt></ruby>る（<ruby>動画<rt>どうが</rt></ruby>）</div><div class="d"><ruby>技<rt>わざ</rt></ruby>の<ruby>動画<rt>どうが</rt></ruby>をまとめて<ruby>見<rt>み</rt></ruby>られるよ。</div><a class="srclink" href="https://www.youtube.com/watch?v=t2nqpDvmKJ0" target="_blank" rel="noopener">▶ <ruby>動画<rt>どうが</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</a></div>
+</div>
+</section>
+<section class="view" id="view-record">
+<div class="vhead">
+<button class="backbtn" type="button" data-go="top">← トップへもどる</button>
+<h2>きろくカード</h2>
+<div class="note"><ruby>跳<rt>と</rt></ruby>んだ<ruby>回数<rt>かいすう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しよう。<ruby>回数<rt>かいすう</rt></ruby>は<ruby>合格<rt>ごうかく</rt></ruby>の<ruby>条件<rt>じょうけん</rt></ruby>ではないよ。</div>
+</div>
+<div class="record-layout">
+<div class="panel"><h3>① <ruby>跳<rt>と</rt></ruby>ぶ<ruby>種類<rt>しゅるい</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ</h3><div class="rc-list" id="rcList"></div><p class="rc-note"><ruby>縄<rt>なわ</rt></ruby>の<ruby>長<rt>なが</rt></ruby>さ・<ruby>持<rt>も</rt></ruby>ち<ruby>方<rt>かた</rt></ruby>・<ruby>回<rt>まわ</rt></ruby>し<ruby>方<rt>かた</rt></ruby>は、<ruby>回数<rt>かいすう</rt></ruby>を<ruby>数<rt>かぞ</rt></ruby>える<ruby>項目<rt>こうもく</rt></ruby>ではないので、ここには<ruby>入<rt>はい</rt></ruby>っていないよ。</p></div>
+<div class="panel rc-main"><h3>② <ruby>回数<rt>かいすう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>する</h3><div id="rcCard"></div></div>
 </div>
 </section>
 </main>
@@ -921,6 +995,7 @@ function renderRecord(){
  $("recordMsg").innerHTML=done===0?"<ruby>自分<rt>じぶん</rt></ruby>でできたと<ruby>思<rt>おも</rt></ruby>った<ruby>項目<rt>こうもく</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>しよう。":done===SKILLS.length?"ぜんぶできたね。すごい！":"いい<ruby>調子<rt>ちょうし</rt></ruby>！ <ruby>次<rt>つぎ</rt></ruby>の<ruby>項目<rt>こうもく</rt></ruby>にも<ruby>挑戦<rt>ちょうせん</rt></ruby>しよう。";
 }
 function renderEntrance(){
+ if(typeof updateRecordEntry==="function")updateRecordEntry();
  const e=$("entrance");e.innerHTML="";
  CATS.forEach(c=>{
   const list=SKILLS.filter(s=>s.cat===c.id);
@@ -1073,6 +1148,108 @@ function applyFuri(){
 $("furiBtn").addEventListener("click",()=>{
  state.furi=state.furi===false?true:false;save();applyFuri();
 });
+
+/* ── きろくカード ── */
+const RKEY="nawatobi-record-card-v1";
+let recState={records:{}};
+try{const r=JSON.parse(localStorage.getItem(RKEY));if(r&&r.records&&typeof r.records==="object"&&!Array.isArray(r.records))recState=r;}catch(e){}
+function saveRec(){try{localStorage.setItem(RKEY,JSON.stringify(recState));}catch(e){}}
+const RC_SKIP=["rope-length","grip","long-turn"];
+let rcSel="front";
+function rcRecords(id){const a=recState.records[id];return Array.isArray(a)?a.filter(x=>x&&typeof x.d==="string"&&Number.isFinite(x.n)&&x.n>0):[];}
+function rcBest(id){const a=rcRecords(id);return a.length?Math.max.apply(null,a.map(x=>x.n)):0;}
+function rcToday(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function rcFmtDate(iso){
+ const p=iso.split("-").map(Number);if(p.length!==3||p.some(isNaN))return iso;
+ const wd=["日","月","火","水","木","金","土"][new Date(p[0],p[1]-1,p[2]).getDay()];
+ return p[0]+"<ruby>年<rt>ねん</rt></ruby>"+p[1]+"<ruby>月<rt>がつ</rt></ruby>"+p[2]+"<ruby>日<rt>にち</rt></ruby>（"+wd+"）";
+}
+function updateRecordEntry(){
+ const el=$("recordEntryCnt");if(!el)return;
+ const kinds=SKILLS.filter(s=>rcRecords(s.id).length>0).length;
+ el.innerHTML=kinds===0?"まだ<ruby>記録<rt>きろく</rt></ruby>がないよ":"<ruby>記録<rt>きろく</rt></ruby>した<ruby>技<rt>わざ</rt></ruby> "+kinds+"こ";
+}
+function renderRcList(){
+ const list=$("rcList");list.innerHTML="";
+ CATS.forEach(c=>{
+  const skills=SKILLS.filter(s=>s.cat===c.id&&RC_SKIP.indexOf(s.id)<0);
+  if(!skills.length)return;
+  const h=document.createElement("div");h.className="rc-cat";h.innerHTML=c.title;list.appendChild(h);
+  skills.forEach(s=>{
+   const best=rcBest(s.id);
+   const b=document.createElement("button");b.type="button";
+   b.className="rc-pick"+(s.id===rcSel?" sel":"");
+   b.setAttribute("aria-pressed",s.id===rcSel?"true":"false");
+   b.innerHTML="<span>"+s.name+"</span>"+(best>0?'<span class="rc-best"><ruby>最高<rt>さいこう</rt></ruby> '+best+"<ruby>回<rt>かい</rt></ruby></span>":"");
+   b.addEventListener("click",()=>{rcSel=s.id;renderRcList();renderRcCard("");});
+   list.appendChild(b);
+  });
+ });
+}
+function renderRcCard(msg){
+ const s=skillById(rcSel);const box=$("rcCard");if(!s||!box)return;
+ const recs=rcRecords(rcSel).slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.t||0)-(a.t||0));
+ const best=rcBest(rcSel);
+ const bestRec=recs.find(x=>x.n===best);
+ let html='<div class="rc-skillname">'+s.name+"</div>";
+ if(best>0){
+  html+='<div class="rc-bestbox">🏆 <ruby>最高記録<rt>さいこうきろく</rt></ruby>　<b>'+best+"<ruby>回<rt>かい</rt></ruby></b>　（"+rcFmtDate(bestRec.d)+"）</div>";
+ }else{
+  html+='<div class="rc-bestbox">まだ<ruby>記録<rt>きろく</rt></ruby>がないよ。<ruby>跳<rt>と</rt></ruby>んだら、ここに<ruby>記録<rt>きろく</rt></ruby>してみよう。</div>';
+ }
+ html+='<div class="rc-inputrow">'
+  +'<button type="button" class="rc-step" id="rcMinus" aria-label="へらす">−</button>'
+  +'<input class="rc-num" id="rcNum" type="number" inputmode="numeric" min="1" max="9999" placeholder="0" aria-label="跳んだ回数">'
+  +'<span class="rc-kai"><ruby>回<rt>かい</rt></ruby></span>'
+  +'<button type="button" class="rc-step" id="rcPlus" aria-label="ふやす">＋</button>'
+  +'<span class="rc-quick"><button type="button" class="rc-qbtn" data-add="1">＋1</button><button type="button" class="rc-qbtn" data-add="5">＋5</button><button type="button" class="rc-qbtn" data-add="10">＋10</button></span>'
+  +"</div>"
+  +'<div class="rc-daterow"><label for="rcDate"><ruby>日付<rt>ひづけ</rt></ruby></label><input class="rc-date" id="rcDate" type="date" value="'+rcToday()+'" max="'+rcToday()+'"></div>'
+  +'<button type="button" class="rc-add" id="rcAdd">この<ruby>回数<rt>かいすう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>する</button>'
+  +'<div class="rc-msg" id="rcMsg" aria-live="polite">'+(msg||"")+"</div>"
+  +'<div class="rc-hist-title"><ruby>日付<rt>ひづけ</rt></ruby>ごとの<ruby>記録<rt>きろく</rt></ruby></div>';
+ if(recs.length===0){
+  html+='<div class="rc-empty">まだ<ruby>記録<rt>きろく</rt></ruby>がないよ。</div>';
+ }else{
+  html+='<div class="rc-hist">'+recs.map(x=>
+   '<div class="rc-row"><span class="rc-d">'+rcFmtDate(x.d)+'</span><span class="rc-n">'+x.n+"<ruby>回<rt>かい</rt></ruby></span>"
+   +(x.n===best?'<span class="rc-top"><ruby>最高記録<rt>さいこうきろく</rt></ruby></span>':"")
+   +'<button type="button" class="rc-del" data-t="'+x.t+'"><ruby>消<rt>け</rt></ruby>す</button></div>'
+  ).join("")+"</div>";
+ }
+ box.innerHTML=html;
+ const num=$("rcNum");
+ const bump=d=>{let v=parseInt(num.value,10);if(isNaN(v))v=0;v=Math.max(0,Math.min(9999,v+d));num.value=v===0?"":v;num.focus();};
+ $("rcMinus").addEventListener("click",()=>bump(-1));
+ $("rcPlus").addEventListener("click",()=>bump(1));
+ box.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>bump(parseInt(b.dataset.add,10))));
+ $("rcAdd").addEventListener("click",()=>{
+  const n=parseInt(num.value,10);
+  const d=$("rcDate").value;
+  if(isNaN(n)||n<1||n>9999){$("rcMsg").innerHTML="<ruby>回数<rt>かいすう</rt></ruby>を<ruby>入<rt>い</rt></ruby>れてね。";num.focus();return;}
+  if(!d||d>rcToday()){$("rcMsg").innerHTML="<ruby>日付<rt>ひづけ</rt></ruby>を<ruby>確<rt>たし</rt></ruby>かめてね。";return;}
+  const prevBest=rcBest(rcSel);
+  if(!Array.isArray(recState.records[rcSel]))recState.records[rcSel]=[];
+  recState.records[rcSel].push({d:d,n:n,t:Date.now()});
+  saveRec();renderRcList();updateRecordEntry();
+  renderRcCard(n>prevBest&&prevBest>0?"🏆 <ruby>最高記録<rt>さいこうきろく</rt></ruby>を<ruby>更新<rt>こうしん</rt></ruby>したよ。すごい！":"<ruby>記録<rt>きろく</rt></ruby>したよ。できてる、すごいじゃん！");
+ });
+ box.querySelectorAll(".rc-del").forEach(b=>b.addEventListener("click",()=>{
+  if(b.dataset.arm!=="1"){
+   b.dataset.arm="1";b.innerHTML="ほんとうに<ruby>消<rt>け</rt></ruby>す？";
+   setTimeout(()=>{if(b.isConnected){b.dataset.arm="";b.innerHTML="<ruby>消<rt>け</rt></ruby>す";}},4000);
+   return;
+  }
+  const t=Number(b.dataset.t);
+  recState.records[rcSel]=rcRecords(rcSel).filter(x=>x.t!==t);
+  saveRec();renderRcList();updateRecordEntry();
+  renderRcCard("<ruby>記録<rt>きろく</rt></ruby>を<ruby>消<rt>け</rt></ruby>したよ。");
+ }));
+}
+function openRecordCard(){renderRcList();renderRcCard("");show("record");}
+$("recordEntry").addEventListener("click",openRecordCard);
+updateRecordEntry();
+
 applyFuri();renderRecord();renderEntrance();
 </script>
 </body>
